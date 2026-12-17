@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아르카나 78장 타로 해석 배우기</title>
+  <style>
+    :root {
+      --bg-deep: #0f1123;
+      --bg-card: rgba(25, 29, 54, 0.88);
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #e6c66e;
+      --gold-dim: #b89843;
+      --text-main: #f3f4f8;
+      --text-sub: #b4bad4;
+      --green: #4ade80;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      width: 100%;
+      height: auto;
+      overflow-y: auto;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1c203d 0%, var(--bg-deep) 80%);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    .hidden { display: none !important; }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 35, 0.7);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #141628;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* 이론 탭 */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .section-card h2 {
+      font-size: 1.18rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-card p {
+      font-size: 0.95rem;
+      color: #e4e7f2;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .info-box h3 {
+      font-size: 0.98rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .info-box p, .info-box li {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .num-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .num-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--gold-dim);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+    }
+
+    .num-item strong { color: var(--gold); margin-right: 4px; }
+
+    /* 도감 탭 */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sub);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active {
+      background: var(--gold);
+      color: #121526;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    #card-search {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      min-width: 210px;
+      outline: none;
+    }
+
+    #card-search::placeholder { color: #8c93b2; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+    }
+
+    .tarot-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tarot-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .tile-img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 5;
+      background: #171a31;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .tile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tile-fallback {
+      display: none;
+      font-size: 2.5rem;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tile-meta {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .tile-meta small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gold-dim);
+      margin-bottom: 2px;
+    }
+
+    .tile-meta strong {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 16, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #181c36;
+      border: 1px solid var(--gold-dim);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px 20px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-header {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-img {
+      width: 112px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.35s ease;
+    }
+
+    .modal-img.reversed { transform: rotate(180deg); }
+    .modal-img img { width: 100%; display: block; }
+
+    .modal-title small { color: var(--gold-dim); font-size: 0.8rem; }
+    .modal-title h3 { font-size: 1.35rem; color: var(--gold); margin: 2px 0; }
+    .modal-title .en { display: block; font-size: 0.85rem; color: var(--text-sub); margin-bottom: 10px; }
+
+    .dir-toggle { display: flex; gap: 8px; }
+    .dir-btn {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dir-btn.up.active { background: rgba(74, 222, 128, 0.18); color: var(--green); border-color: var(--green); }
+    .dir-btn.rev.active { background: rgba(248, 113, 113, 0.18); color: var(--red); border-color: var(--red); }
+
+    .keyword-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .keyword-tag {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(230, 198, 110, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(230, 198, 110, 0.25);
+    }
+
+    .detail-block {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .detail-block h4 { font-size: 0.9rem; color: var(--gold); margin-bottom: 4px; }
+    .detail-block p { font-size: 0.9rem; color: #e6e9f2; }
+
+    .detail-advice {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(230, 198, 110, 0.1);
+      border: 1px solid rgba(230, 198, 110, 0.3);
+      font-size: 0.9rem;
+      color: #fff3c9;
+    }
+
+    @media (max-width: 520px) {
+      .modal-header { flex-direction: column; text-align: center; }
+      .dir-toggle { justify-content: center; }
+      .card-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ 아르카나 78장 타로 해석 배우기</h1>
+    <p>타로의 배경과 원리부터 메이저·마이너·궁정 카드의 성격까지 한눈에 익혀보세요.</p>
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="theory">타로 원리 & 카드 성격</button>
+      <button type="button" class="tab-btn" data-tab="deck">78장 카드 도감</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 탭 1: 타로 배경 원리 & 성격 -->
+    <section id="tab-theory">
+      <div class="section-card">
+        <h2>📜 타로의 배경과 원리</h2>
+        <p>
+          타로는 15세기 유럽(이탈리아)에서 귀족들의 카드놀이로 시작해, 18세기 이후 점술과 심리 상담의 도구로 발전했습니다.
+          오늘날 가장 널리 쓰이는 <strong>라이더-웨이트-스미스(RWS) 덱</strong>은 1909년에 출간되어 그림 자체에 풍부한 상징을 담아 누구나 직관적으로 해석할 수 있게 만들었습니다.
+        </p>
+        <p>
+          <strong>아르카나(Arcana)</strong>는 라틴어 <em>arcanum</em>(비밀, 신비)의 복수형으로, 총 78장은 인생의 큰 흐름을 다루는
+          <strong>메이저 아르카나 22장</strong>과 일상의 구체적인 상황을 보여주는 <strong>마이너 아르카나 56장</strong>으로 나뉩니다.
+          타로는 정해진 미래를 단정 짓는 대신, 현재의 무의식과 에너지의 흐름을 거울처럼 비추어 더 나은 선택을 돕는 도구입니다.
+        </p>
+      </div>
+
+      <div class="section-card">
+        <h2>⚖️ 메이저 아르카나 vs 마이너 아르카나</h2>
+        <div class="grid-2">
+          <div class="info-box">
+            <h3>🌟 메이저 아르카나 (22장)</h3>
+            <p>0번 <strong>광대(The Fool)</strong>부터 21번 <strong>세계(The World)</strong>까지 이어지는 '영혼의 여정'입니다. 인생의 큰 전환점, 운명적인 사건, 내면의 성숙처럼 무겁고 본질적인 주제를 나타냅니다.</p>
+          </div>
+          <div class="info-box">
+            <h3>🌿 마이너 아르카나 (56장)</h3>
+            <p>4개의 슈트(완드·컵·소드·펜타클)가 각 14장(에이스~10, 시종·기사·여왕·왕)으로 구성됩니다. 매일 마주하는 감정, 인간관계, 일, 금전 등 구체적이고 현실적인 사건을 보여줍니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>🔥 4대 원소(슈트)의 성격</h2>
+        <div class="grid-4">
+          <div class="info-box">
+            <h3>🔥 완드 (Wands · 불)</h3>
+            <p>열정, 행동력, 추진력, 창의성, 일과 목표를 향한 에너지를 상징합니다.</p>
+          </div>
+          <div class="info-box">
+            <h3>💧 컵 (Cups · 물)</h3>
+            <p>감정, 사랑, 인간관계, 공감, 직관과 무의식의 흐름을 상징합니다.</p>
+          </div>
+          <div class="info-box">
+            <h3>⚔️ 소드 (Swords · 바람)</h3>
+            <p>이성, 생각, 언어, 갈등, 결단력, 진실과 날카로운 분석을 상징합니다.</p>
+          </div>
+          <div class="info-box">
+            <h3>🪙 펜타클 (Pentacles · 흙)</h3>
+            <p>현실, 재물, 안정, 건강, 직장, 꾸준한 노력으로 얻는 실질적 결실을 상징합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>🔢 숫자 카드 (에이스 ~ 10)의 흐름</h2>
+        <div class="num-list">
+          <div class="num-item"><strong>1 (에이스)</strong> 순수한 시작, 씨앗, 새로운 기회</div>
+          <div class="num-item"><strong>2</strong> 선택, 균형, 대립, 파트너십</div>
+          <div class="num-item"><strong>3</strong> 성장, 확장, 협력, 첫 번째 결과</div>
+          <div class="num-item"><strong>4</strong> 안정, 휴식, 기반 다지기, 정체</div>
+          <div class="num-item"><strong>5</strong> 갈등, 위기, 경쟁, 변화의 마찰</div>
+          <div class="num-item"><strong>6</strong> 조화, 보상, 회복, 주고받음</div>
+          <div class="num-item"><strong>7</strong> 인내, 전략, 시험, 신중한 평가</div>
+          <div class="num-item"><strong>8</strong> 집중, 속도, 숙련, 몰입</div>
+          <div class="num-item"><strong>9</strong> 성취, 독립, 결실 직전의 대비</div>
+          <div class="num-item"><strong>10</strong> 완성, 한 사이클의 끝, 과부하</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>👑 궁정 카드 (시종 · 기사 · 여왕 · 왕)의 성격</h2>
+        <div class="grid-4">
+          <div class="info-box">
+            <h3>🌱 시종 (Page)</h3>
+            <p>호기심과 배움의 단계입니다. 새로운 소식, 초보자, 순수한 시작을 뜻하며 경험은 아직 부족합니다.</p>
+          </div>
+          <div class="info-box">
+            <h3>🐎 기사 (Knight)</h3>
+            <p>역동적인 행동과 추진력입니다. 목표를 향해 빠르게 움직이지만, 지나치면 조급해지거나 무리하기 쉽습니다.</p>
+          </div>
+          <div class="info-box">
+            <h3>👸 여왕 (Queen)</h3>
+            <p>내면의 성숙과 포용력입니다. 원소의 에너지를 부드럽고 지혜롭게 다루며 주변을 안정감 있게 돌봅니다.</p>
+          </div>
+          <div class="info-box">
+            <h3>🤴 왕 (King)</h3>
+            <p>숙달과 리더십의 정점입니다. 풍부한 경험과 통제력으로 상황을 총괄하고 책임지는 완성된 어른의 에너지입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 2: 78장 카드 도감 -->
+    <section id="tab-deck" class="hidden">
+      <div class="controls">
+        <div class="filter-pills" id="filter-pills">
+          <button type="button" class="pill-btn active" data-filter="all">전체 (78)</button>
+          <button type="button" class="pill-btn" data-filter="major">메이저 (22)</button>
+          <button type="button" class="pill-btn" data-filter="wa">🔥 완드 (14)</button>
+          <button type="button" class="pill-btn" data-filter="cu">💧 컵 (14)</button>
+          <button type="button" class="pill-btn" data-filter="sw">⚔️ 소드 (14)</button>
+          <button type="button" class="pill-btn" data-filter="pe">🪙 펜타클 (14)</button>
+        </div>
+        <input type="text" id="card-search" placeholder="카드 이름 검색 (예: 광대, 에이스)" />
+      </div>
+      <div class="card-grid" id="card-grid"></div>
+    </section>
+  </main>
+
+  <!-- 상세 해석 모달 -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modal-close" aria-label="닫기">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const MAJOR_DATA = [
+      ["ar00","0","The Fool","광대","🃏","새로운 시작, 자유, 순수함","경솔함, 계획 부족, 망설임","두려움 없이 첫걸음을 내딛는 순수한 모험가입니다.","준비가 부족하거나 현실을 외면한 채 성급하게 움직일 수 있습니다."],
+      ["ar01","I","The Magician","마법사","🪄","창조, 실행력, 집중","재능 낭비, 혼란, 속임수","필요한 도구는 이미 손에 있습니다. 의지를 현실로 바꿀 때입니다.","집중력이 흩어지거나 말만 앞서고 실행이 따르지 않을 수 있습니다."],
+      ["ar02","II","The High Priestess","여사제","🌙","직관, 비밀, 내면의 지혜","불안, 혼란, 직관 무시","겉으로 드러난 것보다 내면의 조용한 목소리에 귀를 기울이세요.","감정이 불안정해 판단이 흐려지거나 비밀로 인한 오해가 생깁니다."],
+      ["ar03","III","The Empress","여황제","👑","풍요, 창조성, 모성","과잉 보호, 게으름, 의존","따뜻한 포용력과 풍요로운 결실이 찾아오는 시기입니다.","지나친 기대나 감정적 의존이 관계를 지치게 할 수 있습니다."],
+      ["ar04","IV","The Emperor","황제","🦁","권위, 질서, 리더십","독선, 경직됨, 통제 욕구","체계와 원칙을 세워 상황을 안정적으로 이끌어야 합니다.","융통성 없는 고집이나 과도한 통제가 반발을 부를 수 있습니다."],
+      ["ar05","V","The Hierophant","교황","⛪","전통, 조언, 배움","형식주의, 편견, 답답함","믿을 만한 멘토나 검증된 방식이 큰 도움이 되는 때입니다.","낡은 규칙에 얽매여 새로운 변화를 놓치기 쉽습니다."],
+      ["ar06","VI","The Lovers","연인","💕","사랑, 조화, 중요한 선택","갈등, 유혹, 가치관 충돌","마음이 이끄는 진실한 연결과 가치 있는 선택을 의미합니다.","서로의 기준이 어긋나거나 결정의 기로에서 흔들릴 수 있습니다."],
+      ["ar07","VII","The Chariot","전차","🛡️","승리, 추진력, 의지","방향 상실, 조급함, 멈춤","상반된 에너지를 통제하며 목표를 향해 강하게 돌파합니다.","속도만 앞서 방향을 잃거나 내적 갈등으로 속도가 줄어듭니다."],
+      ["ar08","VIII","Strength","힘","♾️","용기, 인내, 부드러운 통제","자신감 부족, 감정 폭발","억누르는 힘이 아닌 따뜻한 인내와 자제력으로 상황을 다스립니다.","스스로를 의심하거나 참아왔던 감정이 한꺼번에 터질 수 있습니다."],
+      ["ar09","IX","The Hermit","은둔자","🏮","성찰, 고독, 지혜","고립, 외로움, 회피","잠시 속도를 늦추고 내면의 등불을 켜 답을 찾는 시간입니다.","스스로를 닫아버려 주변의 도움마저 멀리할 수 있습니다."],
+      ["ar10","X","Wheel of Fortune","운명의 수레바퀴","☸️","전환점, 행운, 순환","지연, 불운, 저항","예상치 못한 긍정적 변화와 새로운 흐름이 시작됩니다.","흐름이 잠시 더디거나 변화를 받아들이기 버거울 수 있습니다."],
+      ["ar11","XI","Justice","정의","⚖️","공정, 균형, 책임","불공정, 편견, 책임 회피","객관적인 기준과 정직한 판단이 올바른 결과를 가져옵니다.","감정에 치우친 결정이나 공정하지 못한 대우에 주의하세요."],
+      ["ar12","XII","The Hanged Man","매달린 남자","🙃","희생, 관점 전환, 기다림","집착, 헛된 희생, 답답함","잠시 멈춰 세상을 거꾸로 바라볼 때 새로운 해답이 보입니다.","바꿀 수 없는 것에 매달려 불필요한 에너지를 소모하고 있습니다."],
+      ["ar13","XIII","Death","죽음","🦋","끝과 시작, 변신, 정리","미련, 변화 거부, 정체","낡은 단계를 정리해야 새로운 삶이 열리는 필연적 전환입니다.","끝난 일에 미련을 두어 다음 단계로 넘어가지 못하고 있습니다."],
+      ["ar14","XIV","Temperance","절제","🏺","조화, 균형, 치유","불균형, 과잉, 조급함","서로 다른 두 요소를 적절히 섞어 편안한 균형을 이룹니다.","욕심이 지나치거나 생활 리듬이 깨져 피로가 쌓일 수 있습니다."],
+      ["ar15","XV","The Devil","악마","⛓️","유혹, 집착, 욕망","해방, 각성, 절제","나를 묶어두는 습관이나 집착, 물질적 유혹을 직시해야 합니다.","오랜 집착에서 벗어나 스스로 사슬을 풀 기회가 옵니다."],
+      ["ar16","XVI","The Tower","탑","⚡","급변, 붕괴, 깨달음","위기 모면, 내적 흔들림","예상치 못한 충격으로 낡은 기반이 무너지고 진실이 드러납니다.","큰 변화를 미루고 있지만, 작은 균열을 미리 점검해야 합니다."],
+      ["ar17","XVII","The Star","별","⭐","희망, 영감, 치유","실망, 무기력, 의심","어둠 뒤에 찾아오는 맑은 희망과 내면의 회복을 상징합니다.","자신감을 잃기 쉬우니 작은 긍정적 신호부터 다시 믿어보세요."],
+      ["ar18","XVIII","The Moon","달","🌕","무의식, 착각, 직관","오해 해소, 진실 드러남","안개 속처럼 모호하고 불안한 시기이니 성급한 판단을 피하세요.","감춰졌던 사실이 조금씩 드러나며 불안이 잦아듭니다."],
+      ["ar19","XIX","The Sun","태양","☀️","성공, 기쁨, 활력","일시적 지연, 과신","모든 것이 환하게 드러나고 따뜻한 성취와 기쁨이 함께합니다.","좋은 기운은 있지만 방심하거나 과신하면 속도가 늦어집니다."],
+      ["ar20","XX","Judgement","심판","📯","부활, 결단, 재평가","후회, 자기 의심, 지연","과거를 정리하고 새로운 소명으로 나아가는 결정적 순간입니다.","스스로를 지나치게 자책해 중요한 결정을 미루고 있습니다."],
+      ["ar21","XXI","The World","세계","🌍","완성, 성취, 통합","미완성, 아쉬운 마무리","긴 여정의 아름다운 완성과 새로운 세계로의 도약을 뜻합니다.","마무리가 덜 된 부분이 남아 있어 마지막 점검이 필요합니다."]
+    ];
+
+    const SUITS = [
+      { code: "wa", ko: "완드", en: "Wands", symbol: "🔥", theme: "열정·행동·추진력" },
+      { code: "cu", ko: "컵", en: "Cups", symbol: "💧", theme: "감정·사랑·인간관계" },
+      { code: "sw", ko: "소드", en: "Swords", symbol: "⚔️", theme: "생각·이성·결단" },
+      { code: "pe", ko: "펜타클", en: "Pentacles", symbol: "🪙", theme: "현실·재물·성취" }
+    ];
+
+    const RANKS = [
+      ["ac","1","Ace","에이스","순수한 시작","새로운 에너지의 씨앗이 싹트는 강렬한 출발점입니다.","지연된 출발","시작이 늦어지거나 에너지가 분산되어 방향을 잡기 어렵습니다."],
+      ["02","2","Two","2","선택과 균형","두 가지 가능성 사이에서 균형을 잡으며 다음 단계를 계획합니다.","우유부단함","결정을 미루거나 한쪽으로 치우쳐 불안정한 흐름을 겪습니다."],
+      ["03","3","Three","3","성장과 확장","초기의 노력이 외부로 확장되며 협력과 긍정적 반응이 나타납니다.","진전 지연","협업에 잡음이 생기거나 예상보다 확장이 더딜 수 있습니다."],
+      ["04","4","Four","4","안정과 휴식","지금까지 이룬 기반 위에서 잠시 안정을 취하며 숨을 고릅니다.","정체와 고집","안정을 지키려다 변화를 거부해 답답한 정체에 빠질 수 있습니다."],
+      ["05","5","Five","5","갈등과 도전","경쟁이나 마찰을 통해 자신의 한계를 시험하고 단단해지는 과정입니다.","갈등 해소","불필요한 싸움을 피하고 타협과 회복으로 나아가는 흐름입니다."],
+      ["06","6","Six","6","조화와 보상","주변의 인정과 따뜻한 주고받음이 이루어지는 편안한 시기입니다.","일방적 태도","기대와 현실의 차이로 아쉬움이 남거나 과거에 얽매이기 쉽습니다."],
+      ["07","7","Seven","7","인내와 전략","자신의 자리를 지키며 신중한 전략과 끈기를 발휘해야 할 때입니다.","방심과 피로","집중력이 떨어지거나 지나친 걱정으로 에너지가 소모됩니다."],
+      ["08","8","Eight","8","집중과 속도","목표를 향해 빠르게 움직이거나 한 분야의 숙련도를 끌어올립니다.","속도 저하","일정이 지연되거나 같은 자리를 맴도는 답답함을 느낍니다."],
+      ["09","9","Nine","9","성취와 대비","오랜 노력의 끝자락에서 만족과 동시에 마지막 방어를 점검합니다.","경계 완화","피로가 누적되어 예민해지거나 의심이 과해질 수 있습니다."],
+      ["10","10","Ten","10","완성과 책임","한 사이클의 정점에 도달하며 큰 결실 혹은 무거운 책임을 안습니다.","부담 내려놓기","과도한 짐을 덜어내고 불필요한 책임을 내려놓아야 합니다."],
+      ["pa","P","Page","시종","호기심과 배움","새로운 소식이나 호기심 어린 마음으로 배움을 시작하는 에너지입니다.","미숙함","아직 경험이 부족해 성급하게 움직이면 실수를 할 수 있습니다."],
+      ["kn","N","Knight","기사","추진과 행동","목표를 향해 망설임 없이 달려가는 역동적인 실행력을 상징합니다.","조급함","열정이 앞서 방향을 놓치거나 무리하게 밀어붙이는 경향이 있습니다."],
+      ["qu","Q","Queen","여왕","성숙한 포용","내면의 성숙함과 따뜻한 지혜로 주변을 안정감 있게 이끕니다.","감정 과잉","스스로를 돌보지 못하고 예민해지거나 집착할 수 있습니다."],
+      ["ki","K","King","왕","숙달과 리더십","풍부한 경험과 탁월한 통제력으로 상황을 완성도 있게 총괄합니다.","권위와 경직","독단적인 태도나 과도한 통제 욕구가 마찰을 부를 수 있습니다."]
+    ];
+
+    const TAROT_DECK = [];
+    const IMG_BASE = "https://sacred-texts.com/tarot/pkt/img/";
+
+    MAJOR_DATA.forEach((m, idx) => {
+      TAROT_DECK.push({
+        id: idx, code: m[0], arcana: "major", suit: "major", suitKo: "메이저",
+        roman: m[1], nameEn: m[2], nameKo: m[3], symbol: m[4],
+        img: IMG_BASE + m[0] + ".jpg",
+        upright: {
+          keywords: m[5].split(",").map(s => s.trim()),
+          core: m[7],
+          love: `'${m[3]}'의 에너지가 관계의 본질을 비춥니다. ${m[5]}의 태도로 마주하면 긍정적인 흐름이 이어집니다.`,
+          career: `일과 목표에서 ${m[5]}이(가) 핵심 열쇠가 되는 시기입니다.`,
+          money: `재정 면에서는 '${m[3]}'이(가) 주는 교훈을 바탕으로 균형 있게 판단하세요.`,
+          general: m[7],
+          advice: `지금은 '${m[5].split(",")[0]}'에 집중해 한 걸음씩 나아가 보세요.`
+        },
+        reversed: {
+          keywords: m[6].split(",").map(s => s.trim()),
+          core: m[8],
+          love: `관계에서 '${m[6].split(",")[0]}'이(가) 갈등의 원인이 될 수 있으니 한 템포 늦추어 대화하세요.`,
+          career: `무리하게 추진하기보다 ${m[6]}의 신호를 점검하고 계획을 정비하세요.`,
+          money: `예상치 못한 변수나 감정적인 지출을 경계해야 할 때입니다.`,
+          general: m[8],
+          advice: `조급함을 내려놓고 내면의 기준을 다시 세우는 데 집중해 보세요.`
+        }
+      });
+    });
+
+    let nextId = 22;
+    SUITS.forEach(suit => {
+      RANKS.forEach(r => {
+        const code = suit.code + r[0];
+        TAROT_DECK.push({
+          id: nextId++, code, arcana: "minor", suit: suit.code, suitKo: suit.ko,
+          roman: `${suit.ko} ${r[1]}`, nameEn: `${r[2]} of ${suit.en}`, nameKo: `${suit.ko} ${r[3]}`,
+          symbol: suit.symbol, img: IMG_BASE + code + ".jpg",
+          upright: {
+            keywords: [r[4], suit.ko, suit.theme.split("·")[0]],
+            core: `${suit.theme}을 상징하는 ${suit.ko}의 에너지가 '${r[3]}'의 단계로 발현됩니다. ${r[5]}`,
+            love: `감정과 관계에서 '${r[4]}'의 긍정적인 기운이 흐릅니다. ${suit.ko}의 방식대로 솔직하게 교감해 보세요.`,
+            career: `일과 학업에서 ${suit.theme}을 활용해 '${r[4]}'을 이끌어내기 좋은 타이밍입니다.`,
+            money: `금전적 측면에서 '${r[4]}'의 안정적인 신호가 보입니다. 흐름에 맞춰 차분히 실행하세요.`,
+            general: `일상 속에서 ${suit.theme}과 관련된 '${r[4]}'의 경험을 마주하게 되는 하루입니다.`,
+            advice: `${suit.ko}의 본질인 ${suit.theme}을 믿고, 지금의 '${r[4]}' 흐름을 자연스럽게 받아들이세요.`
+          },
+          reversed: {
+            keywords: [r[6], `${suit.ko} 역방향`, "재정비"],
+            core: `${suit.theme}의 에너지가 다소 막히거나 과하게 작용하는 상태입니다. ${r[7]}`,
+            love: `관계에서 '${r[6]}' 때문에 서운함이나 답답함이 생길 수 있으니 부드럽게 소통하세요.`,
+            career: `무리하게 밀어붙이기보다 '${r[6]}'의 원인을 파악해 계획을 수정하는 것이 현명합니다.`,
+            money: `재정 흐름에서 '${r[6]}'을 주의해야 합니다. 새로운 지출이나 투자는 잠시 보류하세요.`,
+            general: `오늘은 ${suit.theme}의 균형을 되찾고 '${r[6]}'을 가볍게 털어내는 데 집중해 보세요.`,
+            advice: `조급함을 내려놓고 한 템포 쉬어가세요. 막혔던 ${suit.ko}의 흐름은 곧 제자리를 찾을 것입니다.`
+          }
+        });
+      });
+    });
+
+    let currentFilter = "all";
+    let searchQuery = "";
+    let activeCard = null;
+    let activeDir = "upright";
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabTheory = document.getElementById("tab-theory");
+    const tabDeck = document.getElementById("tab-deck");
+    const cardGrid = document.getElementById("card-grid");
+    const filterPills = document.getElementById("filter-pills");
+    const searchInput = document.getElementById("card-search");
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalContent = document.getElementById("modal-content");
+    const modalClose = document.getElementById("modal-close");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        tabTheory.classList.toggle("hidden", target !== "theory");
+        tabDeck.classList.toggle("hidden", target !== "deck");
+        if (target === "deck") renderGrid();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    filterPills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      filterPills.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderGrid();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderGrid();
+    });
+
+    function renderGrid() {
+      const filtered = TAROT_DECK.filter(card => {
+        const matchFilter = currentFilter === "all" || card.suit === currentFilter;
+        const matchSearch = !searchQuery ||
+          card.nameKo.toLowerCase().includes(searchQuery) ||
+          card.nameEn.toLowerCase().includes(searchQuery) ||
+          card.suitKo.toLowerCase().includes(searchQuery);
+        return matchFilter && matchSearch;
+      });
+
+      cardGrid.innerHTML = filtered.map(card => `
+        <div class="tarot-tile" data-id="${card.id}">
+          <div class="tile-img-wrap">
+            <img src="${card.img}" alt="${card.nameKo}" loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="tile-fallback">${card.symbol}</div>
+          </div>
+          <div class="tile-meta">
+            <small>${card.suitKo} · ${card.roman}</small>
+            <strong>${card.nameKo}</strong>
+          </div>
+        </div>
+      `).join("");
+
+      cardGrid.querySelectorAll(".tarot-tile").forEach(tile => {
+        tile.addEventListener("click", () => {
+          const id = parseInt(tile.dataset.id, 10);
+          const card = TAROT_DECK.find(c => c.id === id);
+          if (card) openModal(card, "upright");
+        });
+      });
+    }
+
+    function openModal(card, dir) {
+      activeCard = card;
+      activeDir = dir;
+      renderModalContent();
+      modalBackdrop.classList.remove("hidden");
+    }
+
+    function renderModalContent() {
+      if (!activeCard) return;
+      const c = activeCard;
+      const aspect = activeDir === "reversed" ? c.reversed : c.upright;
+      const revClass = activeDir === "reversed" ? "reversed" : "";
+      const keywordsHtml = aspect.keywords.map(k => `<span class="keyword-tag">#${k}</span>`).join("");
+
+      modalContent.innerHTML = `
+        <div class="modal-header">
+          <div class="modal-img ${revClass}">
+            <img src="${c.img}" alt="${c.nameKo}" />
+          </div>
+          <div class="modal-title">
+            <small>${c.suitKo} 아르카나 · ${c.roman}</small>
+            <h3>${c.symbol} ${c.nameKo}</h3>
+            <span class="en">${c.nameEn}</span>
+            <div class="dir-toggle">
+              <button type="button" class="dir-btn up ${activeDir === 'upright' ? 'active' : ''}" id="btn-dir-up">정방향</button>
+              <button type="button" class="dir-btn rev ${activeDir === 'reversed' ? 'active' : ''}" id="btn-dir-rev">역방향</button>
+            </div>
+          </div>
+        </div>
+        <div class="keyword-tags">${keywordsHtml}</div>
+        <div class="detail-block">
+          <h4>📌 카드의 본질</h4>
+          <p>${aspect.core}</p>
+        </div>
+        <div class="detail-block">
+          <h4>💕 연애 · 관계운</h4>
+          <p>${aspect.love}</p>
+        </div>
+        <div class="detail-block">
+          <h4>💼 직업 · 학업운</h4>
+          <p>${aspect.career}</p>
+        </div>
+        <div class="detail-block">
+          <h4>💰 금전 · 재물운</h4>
+          <p>${aspect.money}</p>
+        </div>
+        <div class="detail-block">
+          <h4>✨ 오늘의 종합운</h4>
+          <p>${aspect.general}</p>
+        </div>
+        <div class="detail-advice">
+          💡 <strong>실천 조언:</strong> ${aspect.advice}
+        </div>
+      `;
+
+      document.getElementById("btn-dir-up").addEventListener("click", () => { activeDir = "upright"; renderModalContent(); });
+      document.getElementById("btn-dir-rev").addEventListener("click", () => { activeDir = "reversed"; renderModalContent(); });
+    }
+
+    modalClose.addEventListener("click", () => modalBackdrop.classList.add("hidden"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.add("hidden");
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
