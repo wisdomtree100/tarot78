@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>아르카나 인사이트 | 모바일 심층 타로 리딩</title>
+
+  <!-- 카카오톡 링크 미리보기(OG 태그) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🔮 아르카나 심층 타로 리딩" />
+  <meta property="og:description" content="유니버설 웨이트 타로 마스터가 전하는 따뜻한 위로와 오늘의 운세 조언을 확인해 보세요." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?auto=format&fit=crop&w=800&q=80" />
+
+  <style>
+    :root {
+      --bg-deep: #090a12;
+      --bg-card: #141627;
+      --bg-panel: rgba(22, 25, 45, 0.92);
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --purple-glow: rgba(124, 92, 255, 0.25);
+      --kakao-yellow: #fee500;
+      --kakao-brown: #191919;
+      --text-main: #f4f5f9;
+      --text-muted: #9ea3b8;
+      --border-subtle: rgba(212, 175, 55, 0.28);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --safe-top: env(safe-area-inset-top, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1c203d 0%, var(--bg-deep) 80%);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    /* 배경 별빛 효과 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 18% 25%, rgba(255,255,255,0.45) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 78% 18%, rgba(212,175,55,0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,0.3) 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 60%, rgba(212,175,55,0.4) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 모바일 앱 프레임 컨테이너 */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: calc(var(--safe-top) + 1rem) 1rem calc(var(--safe-bottom) + 5.5rem);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 앱 헤더 & 스텝 인디케이터 */
+    header {
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .step-dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      width: 38px;
+      background: var(--gold-primary);
+      box-shadow: 0 0 8px var(--gold-dim);
+    }
+
+    header .subtitle {
+      color: var(--gold-primary);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 55%, var(--gold-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      word-break: keep-all;
+    }
+
+    /* 모바일 카드형 패널 */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.35rem 1.15rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(212, 175, 55, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 1단계: 터치 최적화 폼 */
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 0.4rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .option-btn {
+      min-height: 48px;
+      background: rgba(12, 14, 26, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 0.75rem 0.65rem;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.15s ease, border-color 0.2s, background 0.2s;
+      text-align: center;
+      user-select: none;
+    }
+
+    .option-btn:active {
+      transform: scale(0.97);
+    }
+
+    .option-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(124, 92, 255, 0.18));
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      box-shadow: 0 0 14px var(--gold-dim);
+      font-weight: 700;
+    }
+
+    .spread-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .spread-btn {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spread-btn strong {
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+      color: inherit;
+    }
+
+    .spread-btn span {
+      font-size: 0.8rem;
+      opacity: 0.82;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    /* iOS 자동 줌 방지를 위해 font-size 16px 고정 */
+    textarea {
+      width: 100%;
+      background: rgba(10, 11, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      resize: none;
+      min-height: 84px;
+      transition: border-color 0.25s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px var(--gold-dim);
+    }
+
+    /* 하단 고정 엄지손가락 액션 바 (Bottom Sticky Bar) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 0.75rem 1rem calc(var(--safe-bottom) + 0.75rem);
+      background: linear-gradient(180deg, rgba(9, 10, 18, 0) 0%, rgba(9, 10, 18, 0.94) 28%, #090a12 100%);
+      z-index: 50;
+    }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.95rem 1rem;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #c59b27 0%, #e6c665 50%, #b88c1d 100%);
+      color: #111;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 2단계: 모바일 전용 터치 카드 덱 그리드 */
+    .stage-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .stage-header h2 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 0.25rem;
+      word-break: keep-all;
+    }
+
+    .stage-header p {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      word-break: keep-all;
+    }
+
+    .pick-counter-pill {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: 99px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* 한 화면에 22장이 스크롤 없이 한눈에 들어오는 모바일 그리드 */
+    .deck-grid-mobile {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      padding: 0.35rem 0;
+    }
+
+    .deck-card {
+      aspect-ratio: 2 / 3.2;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #1d2242 0%, #0e1022 100%);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s, border-color 0.2s;
+      user-select: none;
+    }
+
+    .deck-card::before {
+      content: "✦";
+      font-size: 0.9rem;
+      color: var(--gold-primary);
+      opacity: 0.8;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deck-card:active:not(.picked) {
+      transform: scale(0.92);
+      border-color: #fff;
+    }
+
+    .deck-card.picked {
+      opacity: 0.18;
+      pointer-events: none;
+      transform: scale(0.9);
+    }
+
+    /* 3단계: 모바일 가로 배치형 3D 카드 플립 슬롯 */
+    .spread-slots {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+      justify-items: center;
+    }
+
+    .spread-slots.count-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .spread-slots.count-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .slot-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .slot-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 0.45rem;
+      background: rgba(212, 175, 55, 0.14);
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    /* 1장 뽑기일 때는 큼직하게, 3장일 때는 모바일 3열에 딱 맞게 */
+    .count-1 .flip-card {
+      width: 185px;
+      height: 295px;
+    }
+
+    .count-3 .flip-card {
+      width: 100%;
+      max-width: 125px;
+      aspect-ratio: 1 / 1.62;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flip-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #1d2242 0%, #0d0f1f 100%);
+      border: 1.5px solid var(--gold-primary);
+      padding: 6px;
+    }
+
+    .flip-back-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .flip-back-inner span {
+      font-size: 1.6rem;
+      color: var(--gold-primary);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .flip-back-inner small {
+      color: var(--gold-light);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+    }
+
+    .flip-front {
+      background: linear-gradient(180deg, #1e213a 0%, #121426 100%);
+      border: 1.5px solid var(--gold-light);
+      transform: rotateY(180deg);
+      padding: 0.5rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .card-art-box {
+      flex: 1;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 7px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.3rem 0;
+    }
+
+    .flip-front.is-reversed .card-art-box {
+      transform: rotate(180deg);
+    }
+
+    .card-roman {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      letter-spacing: 0.1em;
+    }
+
+    .count-1 .card-emoji { font-size: 3.3rem; }
+    .count-3 .card-emoji { font-size: 2.1rem; }
+
+    .count-1 .card-title-ko { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .count-3 .card-title-ko { font-size: 0.84rem; font-weight: 700; color: #fff; }
+
+    .count-1 .card-title-en { font-size: 0.7rem; color: var(--text-muted); }
+    .count-3 .card-title-en { display: none; }
+
+    .orientation-badge {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .badge-upright {
+      background: rgba(72, 187, 120, 0.22);
+      color: #68d391;
+      border: 1px solid rgba(104, 211, 145, 0.45);
+    }
+
+    .badge-reversed {
+      background: rgba(245, 101, 101, 0.22);
+      color: #fc8181;
+      border: 1px solid rgba(252, 129, 129, 0.45);
+    }
+
+    /* 4단계: 모바일 가독성 중심 심층 리딩 영역 */
+    .reading-section {
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-recap {
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 3px solid var(--gold-primary);
+      padding: 0.8rem 0.95rem;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1.15rem;
+    }
+
+    .question-recap span {
+      font-size: 0.76rem;
+      color: var(--gold-primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .question-recap p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      font-style: italic;
+      word-break: keep-all;
+    }
+
+    .card-reading-item {
+      background: rgba(12, 14, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.1rem 1rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .card-reading-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-reading-header h3 {
+      font-size: 0.98rem;
+      color: var(--gold-light);
+      word-break: keep-all;
+    }
+
+    .keyword-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .keyword-tag {
+      font-size: 0.74rem;
+      background: rgba(124, 92, 255, 0.2);
+      color: #c4b5fd;
+      padding: 0.18rem 0.55rem;
+      border-radius: 10px;
+      border: 1px solid rgba(124, 92, 255, 0.35);
+    }
+
+    .reading-body p {
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+      color: #e4e6f0;
+      word-break: keep-all;
+    }
+
+    .reading-advice {
+      background: rgba(212, 175, 55, 0.09);
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: var(--gold-light);
+      word-break: keep-all;
+    }
+
+    .master-synthesis {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(124, 92, 255, 0.13));
+      border: 1px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 1.25rem 1.1rem;
+      margin-top: 1.15rem;
+    }
+
+    .master-synthesis h3 {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .master-synthesis p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+      word-break: keep-all;
+    }
+
+    .master-synthesis p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 공유 및 다시하기 버튼 그룹 */
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .kakao-share-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 0.85rem 1rem;
+      border: none;
+      border-radius: 14px;
+      background: var(--kakao-yellow);
+      color: var(--kakao-brown);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 15px rgba(254, 229, 0, 0.25);
+    }
+
+    .kakao-share-btn:active, .link-share-btn:active, .secondary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .sub-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .link-share-btn, .secondary-btn {
+      min-height: 46px;
+      padding: 0.75rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .link-share-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 1.5rem);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(18, 20, 36, 0.97);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 0.8rem 1.2rem;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 999;
+      text-align: center;
+      width: max-content;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="step-dots">
+        <span class="step-dot active" id="dot-1"></span>
+        <span class="step-dot" id="dot-2"></span>
+        <span class="step-dot" id="dot-3"></span>
+      </div>
+      <div class="subtitle">Universal Waite Tarot</div>
+      <h1>아르카나 심층 타로</h1>
+      <p id="header-desc">마음을 가라앉히고 지금 가장 궁금한 고민을 선택하세요.</p>
+    </header>
+
+    <!-- STEP 1: 고민 및 스프레드 입력 -->
+    <section id="step-setup" class="panel">
+      <div class="form-group">
+        <label class="form-label">1. 어떤 분야의 고민인가요?</label>
+        <div class="option-grid" id="category-options">
+          <button type="button" class="option-btn active" data-value="love">💕 연애 · 관계</button>
+          <button type="button" class="option-btn" data-value="career">💼 직업 · 학업</button>
+          <button type="button" class="option-btn" data-value="money">💰 금전 · 재물</button>
+          <button type="button" class="option-btn" data-value="general">✨ 오늘의 운세</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">2. 배열법을 선택하세요</label>
+        <div class="spread-grid" id="spread-options">
+          <button type="button" class="option-btn spread-btn active" data-value="1">
+            <strong>🃏 원카드 리딩 (1장)</strong>
+            <span>지금 상황의 핵심과 즉각적인 조언을 명쾌하게 봅니다.</span>
+          </button>
+          <button type="button" class="option-btn spread-btn" data-value="3">
+            <strong>🔮 쓰리카드 스프레드 (3장)</strong>
+            <span>과거의 원인 · 현재 상황 · 미래 전망을 입체적으로 풀이합니다.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="user-question">3. 구체적인 질문 입력 (선택)</label>
+        <textarea id="user-question" placeholder="예: 짝사랑하는 사람과 잘 될 수 있을까요? / 이직을 준비해도 좋을까요?"></textarea>
+      </div>
+    </section>
+
+    <!-- STEP 2 & 3: 카드 선택 및 3D 플립 -->
+    <section id="step-draw" class="panel hidden">
+      <div class="stage-header">
+        <h2 id="draw-instruction">마음이 이끄는 카드 1장을 터치하세요</h2>
+        <p id="draw-subtext">22장의 메이저 아르카나가 섞였습니다. 직관을 믿어보세요.</p>
+        <div id="pick-badge" class="pick-counter-pill">선택 현황: 0 / 1</div>
+      </div>
+
+      <!-- 모바일 6열 그리드 덱 -->
+      <div id="deck-area" class="deck-grid-mobile"></div>
+
+      <!-- 선택된 카드 배치 슬롯 -->
+      <div id="slots-area" class="spread-slots hidden"></div>
+
+      <!-- STEP 4: 심층 해석 출력 -->
+      <div id="reading-output" class="reading-section hidden"></div>
+    </section>
+  </div>
+
+  <!-- 하단 고정 시작 버튼 (1단계 전용) -->
+  <div id="bottom-dock" class="bottom-dock">
+    <button type="button" id="btn-start-shuffle" class="primary-btn">카드 셔플하고 뽑기 ✦</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const TAROT_DECK = [
+      {
+        id: 0, arcana: "major", roman: "0", nameEn: "The Fool", nameKo: "광대", symbol: "🃏",
+        upright: {
+          keywords: ["새로운 시작", "순수함", "모험", "자유로운 가능성"],
+          core: "두려움 없이 미지의 세계로 첫발을 내딛는 순수한 열정과 무한한 잠재력을 상징합니다.",
+          love: "계산하지 않는 설레는 만남이 시작되거나, 현재 관계에 신선한 바람이 불어옵니다. 마음을 열고 솔직하게 다가가 보세요.",
+          career: "새로운 프로젝트, 이직, 창업 등 가슴 뛰는 도전을 시작하기에 아주 좋은 시기입니다. 기존의 틀을 벗어날 때 기회가 열립니다.",
+          money: "새로운 수익 파이프라인을 시도해 볼 수 있으나, 낙관적인 태도로 인한 계획 없는 지출은 주의가 필요합니다.",
+          general: "오늘은 백지 위에 새로운 그림을 그리는 날입니다. 결과에 대한 과도한 걱정보다 첫걸음을 떼는 용기가 행운을 부릅니다.",
+          advice: "완벽하게 준비될 때까지 기다리지 마세요. 직관을 믿고 가벼운 발걸음으로 시작해 보세요."
+        },
+        reversed: {
+          keywords: ["경솔함", "계획 부족", "현실 도피", "불안정"],
+          core: "준비가 덜 된 상태에서의 성급한 결정이나 책임을 회피하려는 태도를 경고합니다.",
+          love: "감정에 휩쓸린 성급한 고백이나 가벼운 태도로 인해 오해가 생길 수 있습니다. 상대에 대한 진중함이 필요한 때입니다.",
+          career: "충분한 사전 검토 없이 일을 벌여 마무리가 흐지부지될 위험이 있습니다. 디테일한 실행 계획을 다시 점검하세요.",
+          money: "충동구매나 검증되지 않은 투자를 조심해야 합니다. 지금은 자산을 불리기보다 지키는 데 집중할 시기입니다.",
+          general: "방향을 잃고 표류하기 쉬운 흐름입니다. 자유로움과 무책임함의 경계를 명확히 구분해야 합니다.",
+          advice: "발밑의 낭떠러지를 한 번쯤 확인해야 할 순간입니다. 잠시 멈춰 서서 현실적인 안전장치를 마련하세요."
+        }
+      },
+      {
+        id: 1, arcana: "major", roman: "I", nameEn: "The Magician", nameKo: "마법사", symbol: "🪄",
+        upright: {
+          keywords: ["창조력", "실행력", "자신감", "탁월한 소통"],
+          core: "당신 안에 이미 필요한 모든 도구와 재능이 갖추어져 있으며, 이를 현실로 구현할 힘이 있음을 뜻합니다.",
+          love: "매력이 돋보이고 대화가 매끄럽게 이어집니다. 망설이던 표현을 먼저 건넨다면 관계의 주도권을 긍정적으로 잡을 수 있습니다.",
+          career: "기획력, 언변, 실무 능력이 빛을 발합니다. 새로운 일을 주도하거나 프레젠테이션·협상에서 뛰어난 성과를 거둘 수 있습니다.",
+          money: "아이디어와 재능이 곧 수익으로 연결되는 흐름입니다. 능동적인 재테크나 부수입 창출에 유리합니다.",
+          general: "머릿속으로만 그리던 생각을 행동으로 옮기기에 더없이 좋은 날입니다. 당신의 역량을 믿고 주도적으로 움직이세요.",
+          advice: "모든 재료는 이미 책상 위에 놓여 있습니다. 망설임을 거두고 당신만의 마법을 시작하세요."
+        },
+        reversed: {
+          keywords: ["자기 의심", "기회 상실", "기만", "에너지 분산"],
+          core: "충분한 능력을 갖추고도 스스로를 의심하거나, 반대로 겉치레와 요령에 의존해 본질을 놓치고 있음을 나타냅니다.",
+          love: "진심이 빠진 화려한 말이나 상대의 의도를 지나치게 계산하는 태도가 신뢰를 떨어뜨릴 수 있습니다.",
+          career: "집중력이 분산되어 시작만 많고 결실이 부족할 수 있습니다. 또한 주변의 달콤한 제안에 속임수가 없는지 살피세요.",
+          money: "과장된 정보나 성급한 판단으로 금전 손실이 발생할 수 있으니 계약이나 거래 시 꼼꼼한 확인이 필수입니다.",
+          general: "의욕은 앞서지만 손에 잡히는 결과가 더딘 시기입니다. 화려한 포장보다 내실을 다지는 데 집중하세요.",
+          advice: "타인을 설득하려 하기 전에 먼저 자신에게 정직해지세요. 한 가지 목표에만 에너지를 모아야 합니다."
+        }
+      },
+      {
+        id: 2, arcana: "major", roman: "II", nameEn: "The High Priestess", nameKo: "여사제", symbol: "🌙",
+        upright: {
+          keywords: ["직관", "내면의 지혜", "신중함", "드러나지 않은 진실"],
+          core: "겉으로 드러난 현상 너머의 본질을 꿰뚫어 보는 깊은 통찰력과 차분한 기다림을 상징합니다.",
+          love: "말하지 않아도 통하는 정신적 교감이 깊어집니다. 섣불리 다가가기보다 상대의 진심을 차분히 관찰하며 때를 기다리세요.",
+          career: "연구, 기획, 분석처럼 깊이 파고드는 일에 강점이 발휘됩니다. 아직 공개되지 않은 내부 정보나 흐름을 읽는 눈이 열립니다.",
+          money: "공격적인 투자보다는 현금을 보유하며 시장의 흐름을 관망하는 신중한 태도가 자산을 지켜줍니다.",
+          general: "외부의 소음을 끄고 내면의 목소리에 귀를 기울일 때입니다. 답은 이미 당신의 직관 속에 자리하고 있습니다.",
+          advice: "지금은 앞으로 나설 때가 아니라 조용히 통찰을 모을 때입니다. 첫 느낌과 직관을 신뢰하세요."
+        },
+        reversed: {
+          keywords: ["직관 무시", "감정 억압", "비밀 노출", "혼란"],
+          core: "내면의 경고 신호를 외면하거나, 감정을 지나치게 억눌러 심리적 불안과 오판이 생기는 상태입니다.",
+          love: "속마음을 숨기거나 비밀이 드러나면서 오해가 깊어질 수 있습니다. 솔직한 대화가 막힌 벽을 허물 열쇠입니다.",
+          career: "정보 부족이나 성급한 판단으로 실수를 범할 수 있습니다. 겉으로 보이는 조건만 믿지 말고 이면을 확인하세요.",
+          money: "감정적인 불안감을 해소하기 위해 충동적인 소비를 할 수 있으니 지출 내역을 냉정하게 점검하세요.",
+          general: "예민함이 높아지고 사소한 일에도 마음이 흔들리기 쉽습니다. 혼자 끙끙 앓기보다 신뢰할 만한 조언을 구해보세요.",
+          advice: "불편한 진실을 외면하지 마세요. 감정을 억누르기보다 건강하게 표현할 때 혼란이 가라앉습니다."
+        }
+      },
+      {
+        id: 3, arcana: "major", roman: "III", nameEn: "The Empress", nameKo: "여황제", symbol: "👑",
+        upright: {
+          keywords: ["풍요", "포용력", "창조적 결실", "안정과 배려"],
+          core: "대지의 어머니처럼 따뜻하고 풍요로운 에너지로 주변을 돌보며 자연스러운 결실을 맺는 시기입니다.",
+          love: "사랑받고 사랑주는 기쁨이 충만합니다. 따뜻한 배려와 수용적인 태도가 관계를 더욱 깊고 안정적으로 만듭니다.",
+          career: "그동안 공들여 온 업무나 창작물이 만족스러운 성과를 냅니다. 팀 내에서 조율과 포용의 리더십이 빛납니다.",
+          money: "물질적 여유가 생기고 재정 흐름이 안정됩니다. 삶의 질을 높이는 가치 있는 소비나 투자에서 기쁨을 얻습니다.",
+          general: "조급해하지 않아도 봄날의 꽃처럼 자연스럽게 결과가 피어나는 흐름입니다. 스스로를 아끼고 풍요로움을 누리세요.",
+          advice: "억지로 통제하려 하지 말고 따뜻하게 품어주세요. 당신의 여유와 배려가 더 큰 풍요로 돌아옵니다."
+        },
+        reversed: {
+          keywords: ["과보호", "의존성", "창의력 정체", "자기 소홀"],
+          core: "타인을 지나치게 챙기느라 정작 자신을 돌보지 못하거나, 감정 기복과 무기력에 빠진 상태를 뜻합니다.",
+          love: "상대에게 과도하게 집착하거나 일방적으로 희생하면서 서운함이 쌓일 수 있습니다. 건강한 거리감이 필요합니다.",
+          career: "의욕 저하나 매너리즘으로 업무 진행이 더뎌질 수 있습니다. 완벽주의를 내려놓고 작은 성취부터 회복하세요.",
+          money: "체면이나 감정적 만족을 위한 과소비가 늘어날 수 있으니 예산의 경계를 명확히 세워야 합니다.",
+          general: "남을 위해 에너지를 다 쏟아버려 정작 내 마음이 텅 빈 느낌을 받을 수 있습니다. 휴식이 최우선입니다.",
+          advice: "타인을 돌보는 만큼 당신 자신도 돌봐주세요. 건강한 경계를 세울 때 본연의 빛을 되찾습니다."
+        }
+      },
+      {
+        id: 4, arcana: "major", roman: "IV", nameEn: "The Emperor", nameKo: "황제", symbol: "🏛️",
+        upright: {
+          keywords: ["질서", "리더십", "책임감", "확고한 안정"],
+          core: "명확한 원칙과 체계적인 실행력을 바탕으로 흔들리지 않는 기반과 성취를 세우는 에너지를 상징합니다.",
+          love: "신뢰와 책임감을 바탕으로 한 든든한 관계가 형성됩니다. 현실적인 미래를 함께 설계하기에 좋은 시기입니다.",
+          career: "승진, 권한 확대, 프로젝트 총괄 등 리더십을 발휘할 기회가 옵니다. 원칙과 논리를 지키면 확실한 인정을 받습니다.",
+          money: "체계적인 자산 관리와 안정적인 수익 구조가 자리 잡습니다. 장기적이고 보수적인 투자가 유리합니다.",
+          general: "감정에 흔들리지 않는 단단한 중심이 서는 날입니다. 목표를 명확히 세우고 끝까지 밀어붙이세요.",
+          advice: "흔들리지 않는 기준을 세우세요. 당신의 책임감과 결단력이 상황을 가장 안정적인 방향으로 이끕니다."
+        },
+        reversed: {
+          keywords: ["고집", "권위주의", "통제 욕구", "유연성 부족"],
+          core: "지나친 고집과 통제하려는 태도가 주변과의 마찰을 부르거나, 반대로 중심을 잡지 못해 흔들리는 모습입니다.",
+          love: "내 방식만을 고집하다 상대방에게 답답함을 줄 수 있습니다. 옳고 그름을 따지기보다 상대의 마음을 먼저 헤아리세요.",
+          career: "경직된 사고나 상하 관계의 갈등으로 업무가 막힐 수 있습니다. 새로운 의견과 유연한 대안을 수용해야 합니다.",
+          money: "무리한 확장이나 고집스러운 투자 방식을 고수하다 손실을 볼 수 있으니 전문가의 객관적 조언을 들으세요.",
+          general: "모든 것을 내 뜻대로 통제하려는 마음을 내려놓아야 숨통이 트입니다. 강함보다 유연함이 필요한 순간입니다.",
+          advice: "갑옷을 너무 꽉 조이면 움직일 수 없습니다. 한 걸음 물러서서 다른 사람의 시선을 받아들여 보세요."
+        }
+      },
+      {
+        id: 5, arcana: "major", roman: "V", nameEn: "The Hierophant", nameKo: "교황", symbol: "📜",
+        upright: {
+          keywords: ["전통과 신뢰", "멘토의 조언", "배움", "올바른 규범"],
+          core: "검증된 지혜와 사회적 신뢰, 그리고 올바른 길을 안내해 주는 귀인이나 멘토의 도움을 상징합니다.",
+          love: "진지하고 안정적인 만남, 혹은 주변의 축복 속에 이루어지는 인연을 뜻합니다. 신뢰와 예의를 지키는 태도가 좋습니다.",
+          career: "경험 많은 선배나 전문가의 조언이 큰 돌파구가 됩니다. 자격증 취득, 학업, 정석적인 업무 방식이 빛을 발합니다.",
+          money: "모험적인 투기보다 검증된 금융 상품이나 정석적인 재무 설계를 따르는 것이 안전하고 꾸준한 이익을 줍니다.",
+          general: "혼자 고민하기보다 지혜로운 조언자를 찾거나 기본 원칙으로 돌아갈 때 가장 명쾌한 해답을 얻게 됩니다.",
+          advice: "지름길을 찾기보다 정석을 걸으세요. 경험자의 조언에 귀를 기울이면 시행착오를 크게 줄일 수 있습니다."
+        },
+        reversed: {
+          keywords: ["틀 깨기", "관습에 대한 의문", "독립적 사고", "고집불통"],
+          core: "기존의 규칙이나 남들의 시선에 얽매이지 않고 나만의 새로운 기준을 찾아 나서는 전환기를 의미합니다.",
+          love: "주변의 반대나 형식적인 조건보다 두 사람만의 진정한 행복이 무엇인지 고민하게 되는 시기입니다.",
+          career: "오래된 관행에서 벗어나 창의적이고 독립적인 방식을 시도할 때입니다. 다만 맹목적인 반항은 피해야 합니다.",
+          money: "남들이 다 하는 투자 방식을 무작정 따라 하기보다, 내 상황에 맞는 독자적인 기준을 세워야 합니다.",
+          general: "'원래 그래야 한다'는 고정관념이 당신을 답답하게 만들고 있을 수 있습니다. 나만의 방식을 허락해 주세요.",
+          advice: "남들의 기준에 맞추느라 자신을 잃지 마세요. 건강한 의문을 품고 당신만의 길을 개척할 때입니다."
+        }
+      },
+      {
+        id: 6, arcana: "major", roman: "VI", nameEn: "The Lovers", nameKo: "연인", symbol: "💞",
+        upright: {
+          keywords: ["조화로운 결합", "진심 어린 선택", "소통", "가치관의 일치"],
+          core: "서로 다른 두 존재가 깊이 공감하며 조화를 이루고, 마음이 진정으로 원하는 가치 있는 선택을 내리는 순간입니다.",
+          love: "깊은 애정과 설렘이 오가는 최고의 카드입니다. 서로의 마음을 확인하거나 한 단계 더 깊은 관계로 발전할 수 있습니다.",
+          career: "마음이 잘 맞는 파트너나 동료와의 협업이 시너지를 냅니다. 중요한 갈림길에서 가슴이 이끄는 선택을 하게 됩니다.",
+          money: "공동 투자나 신뢰할 수 있는 파트너와의 거래에서 긍정적인 합의와 이익이 기대됩니다.",
+          general: "타인의 시선이 아닌 내 가치관에 부합하는 선택을 할 때 큰 기쁨과 조화가 찾아오는 흐름입니다.",
+          advice: "머리의 계산보다 가슴의 울림을 따르세요. 진심을 다해 소통할 때 가장 아름다운 조화가 이루어집니다."
+        },
+        reversed: {
+          keywords: ["가치관 충돌", "우유부단", "관계의 불균형", "갈등"],
+          core: "선택의 기로에서 결정을 미루거나, 서로 다른 기대치로 인해 마음의 거리가 생기는 상태를 나타냅니다.",
+          love: "오해나 가치관 차이로 서운함이 커질 수 있습니다. 회피하지 말고 서로가 원하는 바를 솔직하게 조율해야 합니다.",
+          career: "파트너십의 불협화음이나 진로 선택의 망설임이 생길 수 있습니다. 우선순위를 명확히 정하는 것이 급선무입니다.",
+          money: "충동적인 소비나 지인과의 금전 거래로 마음이 불편해질 수 있으니 선을 분명히 긋는 것이 좋습니다.",
+          general: "이것도 저것도 놓지 못해 에너지가 소모되고 있습니다. 지금 나에게 가장 중요한 가치가 무엇인지 직면하세요.",
+          advice: "결정을 미루는 것도 하나의 선택이 될 수 있습니다. 흔들리는 마음을 멈추고 내면의 기준부터 바로 세우세요."
+        }
+      },
+      {
+        id: 7, arcana: "major", roman: "VII", nameEn: "The Chariot", nameKo: "전차", symbol: "🛡️",
+        upright: {
+          keywords: ["강력한 추진력", "승리", "목표 달성", "자기 통제"],
+          core: "상반된 감정과 장애물을 의지력으로 통제하며 목표를 향해 거침없이 돌파해 나가는 승리의 에너지입니다.",
+          love: "적극적인 다가가기와 진취적인 태도가 관계를 진전시킵니다. 장애물이 있더라도 두 사람의 의지로 극복할 수 있습니다.",
+          career: "경쟁에서 우위를 점하고 목표를 빠르게 달성합니다. 출장, 이직, 신규 사업 추진 등 역동적인 움직임이 길합니다.",
+          money: "목표 금액을 정해 공격적으로 모으거나 추진력 있게 수익 기회를 포착하여 성취감을 맛보게 됩니다.",
+          general: "망설임을 떨치고 액셀러레이터를 밟을 때입니다. 집중력과 추진력이 최고조에 달해 있으니 자신을 믿고 나아가세요.",
+          advice: "고삐를 단단히 쥐고 정면을 바라보세요. 지금의 추진력이라면 어떤 장애물도 돌파할 수 있습니다."
+        },
+        reversed: {
+          keywords: ["방향 상실", "조급함", "통제 불능", "과부하"],
+          core: "목적지 없이 속도만 내다가 지치거나, 감정 조절에 실패해 방향을 잃어버린 상태를 경고합니다.",
+          love: "상대의 속도를 배려하지 않고 내 감정만 밀어붙여 갈등이 생길 수 있습니다. 잠시 속도를 늦추고 발맞추세요.",
+          career: "무리한 일정 추진으로 실수가 발생하거나 계획이 틀어질 수 있습니다. 브레이크를 밟고 경로를 재설정해야 합니다.",
+          money: "조급한 마음에 무리한 투자를 감행하면 손실로 이어질 수 있으니 냉정함을 되찾을 때까지 관망하세요.",
+          general: "앞만 보고 달리느라 정작 왜 달리는지 잊어버린 상태일 수 있습니다. 엔진이 과열되기 전에 휴식이 필요합니다.",
+          advice: "속도보다 중요한 것은 방향입니다. 잠시 멈춰 서서 나침반을 다시 확인하세요."
+        }
+      },
+      {
+        id: 8, arcana: "major", roman: "VIII", nameEn: "Strength", nameKo: "힘", symbol: "🦁",
+        upright: {
+          keywords: ["내면의 용기", "부드러운 카리스마", "인내심", "포용"],
+          core: "강압이나 분노가 아닌, 깊은 사랑과 인내, 흔들리지 않는 내면의 단단함으로 어려운 상황을 길들이는 힘입니다.",
+          love: "상대의 단점이나 갈등조차 따뜻하게 품어줄 수 있는 성숙한 사랑의 시기입니다. 진심이 결국 상대의 마음을 엽니다.",
+          career: "까다로운 업무나 어려운 상대를 유연함과 끈기로 설득해 냅니다. 조용하지만 강한 실력으로 신뢰를 얻습니다.",
+          money: "유혹을 이겨내는 절제력과 꾸준한 인내심이 작용하여 재정적 안정을 탄탄하게 구축해 나갑니다.",
+          general: "당신은 스스로 생각하는 것보다 훨씬 강인한 사람입니다. 부드러움이 강함을 이기는 지혜를 발휘할 때입니다.",
+          advice: "힘으로 밀어붙이지 마세요. 차분한 인내와 따뜻한 태도가 가장 강력한 무기가 됩니다."
+        },
+        reversed: {
+          keywords: ["자신감 저하", "인내심 한계", "감정 폭발", "무기력"],
+          core: "스스로를 믿지 못해 위축되거나, 그동안 참아왔던 감정이 한계에 다다라 흔들리는 상태를 나타냅니다.",
+          love: "사소한 서운함이 쌓여 예민하게 반응하거나, 반대로 자존감이 낮아져 상대의 눈치만 보게 될 수 있습니다.",
+          career: "중압감과 피로 누적으로 의욕이 떨어질 수 있습니다. 혼자 모든 짐을 짊어지려 하지 말고 도움을 요청하세요.",
+          money: "스트레스로 인한 감정적 소비가 늘어날 수 있으니 마음을 달랠 수 있는 건강한 휴식법을 찾아보세요.",
+          general: "마음의 에너지가 많이 소진된 상태입니다. 약해진 자신을 자책하기보다 충분히 쉬어갈 권리를 주세요.",
+          advice: "지금은 억지로 버틸 때가 아닙니다. 스스로를 다독이고 내면의 에너지를 먼저 충전하세요."
+        }
+      },
+      {
+        id: 9, arcana: "major", roman: "IX", nameEn: "The Hermit", nameKo: "은둔자", symbol: "🏮",
+        upright: {
+          keywords: ["자기 성찰", "내면의 탐구", "신중함", "진리의 등불"],
+          core: "세상의 소음에서 한발 물러나 고독 속에서 스스로의 내면을 비추어 보고 진정한 해답을 찾아가는 지혜의 시간입니다.",
+          love: "감정을 정리하고 내가 진정으로 원하는 관계가 무엇인지 돌아보는 시기입니다. 혼자만의 시간이 관계를 더 성숙하게 합니다.",
+          career: "전문성을 깊게 연구하거나 장기적인 진로 방향을 재정비하기에 좋습니다. 조용한 집중이 높은 완성도를 만듭니다.",
+          money: "불필요한 모임과 지출을 줄이고 자산 상태를 차분히 점검하며 내실을 다지기에 알맞은 흐름입니다.",
+          general: "바깥에서 답을 찾으려 할수록 길을 잃기 쉽습니다. 오늘만큼은 나만의 조용한 시간을 가지며 마음의 등불을 켜보세요.",
+          advice: "잠시 멈춤은 뒤처짐이 아니라 도약을 위한 깊은 호흡입니다. 내면의 목소리에 귀를 기울이세요."
+        },
+        reversed: {
+          keywords: ["고립감", "회피", "소통 단절", "외로움"],
+          core: "성찰을 넘어 세상과 벽을 쌓고 고립되거나, 현실의 문제를 마주하기 두려워 숨어버리는 상태를 경계합니다.",
+          love: "마음의 문을 닫고 혼자만의 생각에 갇혀 오해를 키울 수 있습니다. 작은 안부 인사라도 먼저 건네보세요.",
+          career: "주변의 피드백이나 협업을 거부해 독단적인 판단에 빠질 위험이 있습니다. 동료들과 소통의 창구를 열어야 합니다.",
+          money: "재정 문제를 외면하고 방치하기보다 정확한 현황을 파악하고 전문가나 주변과 상의하는 것이 좋습니다.",
+          general: "혼자만의 동굴이 너무 깊어지면 외로움과 불안이 커집니다. 이제는 등불을 들고 세상 밖으로 나올 시간입니다.",
+          advice: "모든 문제를 혼자 해결하려 하지 마세요. 따뜻한 연결과 대화가 당신에게 새로운 빛을 비춰줄 것입니다."
+        }
+      },
+      {
+        id: 10, arcana: "major", roman: "X", nameEn: "Wheel of Fortune", nameKo: "운명의 수레바퀴", symbol: "☸️",
+        upright: {
+          keywords: ["운명적 전환점", "행운의 기회", "긍정적 변화", "흐름의 순리"],
+          core: "인생의 수레바퀴가 새로운 국면으로 힘차게 돌아가며, 예상치 못한 행운과 결정적 기회가 찾아오는 시기입니다.",
+          love: "운명적인 만남이 찾아오거나, 정체되어 있던 관계가 급물살을 타며 새로운 국면으로 발전합니다.",
+          career: "이직, 승진, 새로운 프로젝트 제안 등 반가운 변화의 바람이 불어옵니다. 다가오는 기회를 망설임 없이 잡으세요.",
+          money: "재물운의 흐름이 상승 곡선을 그립니다. 뜻밖의 보너스나 투자 수익 등 기분 좋은 금전적 변화가 기대됩니다.",
+          general: "상황이 당신에게 유리한 방향으로 빠르게 전환되고 있습니다. 변화의 파도에 몸을 싣고 유연하게 나아가세요.",
+          advice: "행운은 준비된 자에게 미소 짓습니다. 변화의 바람이 불어올 때 두려워하지 말고 기쁘게 올라타세요."
+        },
+        reversed: {
+          keywords: ["일시적 정체", "타이밍 어긋남", "변화 저항", "수동적 태도"],
+          core: "원하는 대로 상황이 풀리지 않고 타이밍이 자꾸 어긋나는 느낌을 받거나, 다가온 변화를 거부하는 상태입니다.",
+          love: "서로의 타이밍이 맞지 않아 연락이 엇갈리거나 관계의 진전이 더딜 수 있습니다. 조급해하지 말고 흐름을 기다리세요.",
+          career: "계획했던 일이 지연되거나 외부 변수로 인해 방향을 수정해야 할 수 있습니다. 무리한 추진보다 정비에 힘쓰세요.",
+          money: "예상치 못한 지출이 생기거나 수익 실현이 늦어질 수 있으니 보수적인 자금 운용이 필요합니다.",
+          general: "수레바퀴가 잠시 멈춘 듯 답답할 수 있지만, 이 또한 지나가는 순환의 일부입니다. 억지로 돌리려 애쓰지 마세요.",
+          advice: "바람이 불지 않을 때는 노를 젓기보다 돛을 정비해야 합니다. 다음 상승의 시기를 차분히 준비하세요."
+        }
+      },
+      {
+        id: 11, arcana: "major", roman: "XI", nameEn: "Justice", nameKo: "정의", symbol: "⚖️",
+        upright: {
+          keywords: ["공정함", "인과응보", "객관적 판단", "책임과 균형"],
+          core: "감정에 치우치지 않는 이성적이고 공정한 판단을 내리며, 그동안 뿌린 씨앗대로 정당한 대가를 거두는 에너지입니다.",
+          love: "서로에게 솔직하고 대등한 건강한 관계가 유지됩니다. 감정적인 밀당보다 진실한 대화와 약속이 중요합니다.",
+          career: "노력한 만큼 공정한 평가와 보상을 받게 됩니다. 계약 체결, 법적 절차, 중요한 의사결정에서 합리적인 결과를 얻습니다.",
+          money: "수입과 지출의 균형이 잡히고, 정당한 노력의 대가로 안정적인 수익이 들어옵니다. 계약 조건을 꼼꼼히 살피세요.",
+          general: "감정의 안개가 걷히고 사리를 명확하게 분별할 수 있는 날입니다. 정직하고 당당한 태도가 최고의 결과를 가져옵니다.",
+          advice: "감정보다 이성의 저울을 믿으세요. 공정하고 투명하게 행동한다면 모든 일은 제자리를 찾아갑니다."
+        },
+        reversed: {
+          keywords: ["불균형", "편견", "책임 회피", "억울함"],
+          core: "상황을 객관적으로 보지 못해 한쪽으로 치우친 판단을 내리거나, 노력에 비해 부당한 대우를 받는다고 느끼는 상태입니다.",
+          love: "한쪽만 일방적으로 맞추거나 과거의 잘못을 따지면서 관계의 균형이 무너질 수 있습니다. 객관적인 대화가 필요합니다.",
+          career: "평가 기준이 모호하거나 억울한 상황을 겪을 수 있습니다. 감정적으로 대응하기보다 기록과 근거를 명확히 남기세요.",
+          money: "불공정한 거래나 숨겨진 조항으로 손해를 볼 수 있으니 서명이나 금전 거래는 다음으로 미루는 것이 안전합니다.",
+          general: "내 기준만이 옳다고 여기거나, 반대로 스스로에게 너무 가혹한 잣대를 들이대고 있지는 않은지 돌아보세요.",
+          advice: "기울어진 저울을 억지로 누르지 마세요. 한 걸음 물러나 사실과 감정을 분리해 바라볼 때 균형이 회복됩니다."
+        }
+      },
+      {
+        id: 12, arcana: "major", roman: "XII", nameEn: "The Hanged Man", nameKo: "매달린 사람", symbol: "🙃",
+        upright: {
+          keywords: ["관점의 전환", "자발적 인내", "내려놓음", "성숙한 기다림"],
+          core: "당장 움직일 수 없는 정체기 속에서 세상을 거꾸로 바라봄으로써, 이전에는 보지 못했던 새로운 깨달음을 얻는 시기입니다.",
+          love: "상대를 내 뜻대로 바꾸려는 집착을 내려놓을 때 비로소 상대의 진심이 보입니다. 조급함을 버리고 때를 기다리세요.",
+          career: "겉으로는 진전이 없어 보이지만 내실이 깊어지는 시기입니다. 기존의 방식을 뒤집어 생각하는 발상의 전환이 해답이 됩니다.",
+          money: "당장 큰 수익을 기대하기보다 자금을 묶어두고 관망하며 재테크 전략을 새롭게 구상하는 것이 현명합니다.",
+          general: "억지로 상황을 뚫으려 하면 힘만 빠집니다. 잠시 멈춤을 수용하고 시선을 180도 바꾸면 전혀 다른 길이 보입니다.",
+          advice: "지금의 멈춤은 낭비가 아니라 지혜를 얻는 시간입니다. 집착을 내려놓고 다른 각도에서 상황을 바라보세요."
+        },
+        reversed: {
+          keywords: ["무의미한 희생", "정체와 답답함", "고집", "변화 거부"],
+          core: "배움이나 목적 없이 헛된 기다림을 반복하거나, 이미 끝난 일에 미련을 두고 스스로를 묶어두는 상태입니다.",
+          love: "보답받지 못하는 일방적인 헌신으로 지쳐가고 있을 수 있습니다. 이제는 나를 위한 선택을 내릴 때입니다.",
+          career: "변화해야 할 시점인데도 익숙한 방식만 고집해 기회를 놓치고 있습니다. 미련을 버리고 새로운 행동을 시작하세요.",
+          money: "손실이 난 투자에 미련을 두고 계속 자금을 투입하기보다 과감하게 정리하고 손절하는 결단이 필요합니다.",
+          general: "스스로 묶은 매듭을 풀지 못한 채 제자리걸음을 하고 있습니다. 이제는 나무에서 내려와 땅을 딛고 걸어야 합니다.",
+          advice: "더 이상의 인내는 미덕이 아닐 수 있습니다. 헛된 미련을 끊어내고 현실적인 행동을 취하세요."
+        }
+      },
+      {
+        id: 13, arcana: "major", roman: "XIII", nameEn: "Death", nameKo: "죽음", symbol: "🦋",
+        upright: {
+          keywords: ["완전한 종결", "변화와 탈피", "새로운 시작", "재탄생"],
+          core: "낡고 수명을 다한 과거의 한 챕터를 깨끗이 마무리함으로써, 완전히 새로운 삶과 기회가 태어나는 필연적 전환점입니다.",
+          love: "불필요한 미련이나 갈등의 고리를 끊어내고 새로운 인연을 맞이하거나, 기존 관계가 완전히 새롭게 거듭납니다.",
+          career: "퇴사, 부서 이동, 기존 방식의 종료 등 큰 변화가 찾아옵니다. 끝이 있어야 새로운 문이 열리니 두려워하지 마세요.",
+          money: "기존의 낡은 소비 습관이나 수익 구조를 청산하고, 완전히 새로운 재정 계획을 세우기에 적합한 시기입니다.",
+          general: "애벌레가 나비가 되기 위해 고치를 깨뜨리듯, 아쉽지만 보내주어야 할 것을 놓아줄 때 찬란한 새 아침이 밝아옵니다.",
+          advice: "끝은 또 다른 시작의 다른 이름입니다. 지나간 것에 미련을 두지 말고 깨끗하게 다음 장을 펼치세요."
+        },
+        reversed: {
+          keywords: ["변화 저항", "미련과 집착", "정체기", "두려움"],
+          core: "이미 끝나야 할 상황임을 알면서도 변화에 대한 두려움 때문에 억지로 붙잡고 있어 고통이 길어지는 상태입니다.",
+          love: "식어버린 관계나 과거의 상처를 놓지 못해 새로운 행복이 들어올 자리를 막고 있습니다. 마음의 정리가 필요합니다.",
+          career: "시대의 흐름이나 조직의 변화를 거부하며 버티려다 오히려 더 큰 피로감을 겪을 수 있습니다. 유연하게 수용하세요.",
+          money: "정리해야 할 지출이나 부실한 자산을 제때 정리하지 못해 재정 흐름이 꽉 막혀 있는 모습입니다.",
+          general: "닫힌 문을 계속 두드리느라 바로 옆에 열린 새 문을 보지 못하고 있습니다. 놓아줄 용기를 내어야 숨통이 트입니다.",
+          advice: "변화를 거부할수록 과정만 더 힘들어집니다. 두려움을 내려놓고 자연스러운 흐름에 순응하세요."
+        }
+      },
+      {
+        id: 14, arcana: "major", roman: "XIV", nameEn: "Temperance", nameKo: "절제", symbol: "🏺",
+        upright: {
+          keywords: ["조화와 균형", "중용", "치유", "원활한 소통"],
+          core: "서로 다른 두 물줄기를 섞어 황금비율을 만들어내듯, 감정과 이성, 일과 휴식의 완벽한 조화를 이루는 에너지입니다.",
+          love: "서로의 다름을 자연스럽게 이해하고 맞추어 가는 편안하고 깊은 사랑이 이어집니다. 대화가 부드럽게 흐릅니다.",
+          career: "부서 간 조율, 협업, 중재 역할에서 탁월한 능력을 발휘합니다. 무리하지 않고 꾸준한 페이스로 안정적인 성과를 냅니다.",
+          money: "수입과 지출의 밸런스가 이상적으로 유지됩니다. 욕심을 부리지 않는 차분한 관리가 자산을 단단하게 불려줍니다.",
+          general: "극단으로 치우치지 않는 평온함과 치유의 기운이 감도는 날입니다. 물 흐르듯 자연스러운 조화를 만끽하세요.",
+          advice: "넘치지도 모자라지도 않는 중용의 미덕을 지키세요. 서로 다른 요소들을 부드럽게 섞을 때 최선의 결과가 나옵니다."
+        },
+        reversed: {
+          keywords: ["불균형", "극단성", "감정 기복", "과소비·과로"],
+          core: "일과 삶의 균형이 무너지거나 감정 조절이 어려워져, 한쪽으로 지나치게 치우친 상태를 경고합니다.",
+          love: "감정 표현이 너무 과하거나 반대로 너무 무관심해져 온도 차가 커질 수 있습니다. 서로의 호흡을 다시 맞추세요.",
+          career: "무리한 야근이나 업무 과부하로 컨디션이 무너질 수 있습니다. 우선순위를 재조정하고 휴식을 배분해야 합니다.",
+          money: "절제력을 잃고 충동적인 지출이나 무리한 투자를 할 수 있으니 지갑을 잠시 닫아두는 지혜가 필요합니다.",
+          general: "컵의 물이 넘쳐흐르고 있습니다. 급하게 서두르거나 극단적인 선택을 내리기보다 생활의 리듬부터 회복하세요.",
+          advice: "모든 일에는 적당한 온도가 필요합니다. 과열된 마음을 식히고 무너진 일상의 균형을 먼저 바로잡으세요."
+        }
+      },
+      {
+        id: 15, arcana: "major", roman: "XV", nameEn: "The Devil", nameKo: "악마", symbol: "⛓️",
+        upright: {
+          keywords: ["집착과 유혹", "욕망", "구속감", "현실적 야망"],
+          core: "벗어날 수 있음에도 스스로 목에 사슬을 건 채, 달콤한 유혹이나 부정적인 습관·집착에 얽매여 있는 상태를 비춥니다.",
+          love: "강렬한 끌림이 있지만 집착이나 소유욕으로 변질되기 쉽습니다. 서로를 구속하지 않는 건강한 관계인지 돌아보세요.",
+          career: "성과와 보상에 대한 강한 야망이 동력이 되지만, 과도한 워커홀릭이나 불건전한 타협에 빠지지 않도록 주의해야 합니다.",
+          money: "물질적 욕망이 커지는 시기입니다. 일확천금의 유혹이나 과시적 소비를 경계하고 냉철한 기준을 지키세요.",
+          general: "당신을 묶고 있는 사슬은 사실 느슨해서 마음만 먹으면 언제든 벗어던질 수 있습니다. 무엇이 나를 얽매는지 직시하세요.",
+          advice: "달콤한 유혹 뒤에 숨은 대가를 냉정하게 바라보세요. 스스로 걸어 잠근 마음의 빗장을 풀 용기가 필요합니다."
+        },
+        reversed: {
+          keywords: ["해방과 자각", "속박 탈출", "습관 개선", "통제력 회복"],
+          core: "오랫동안 자신을 괴롭히던 집착, 나쁜 습관, 불건강한 관계의 실체를 깨닫고 자유를 향해 걸어 나오는 긍정적 전환입니다.",
+          love: "집착과 의존에서 벗어나 주체적인 나 자신을 되찾습니다. 힘들었던 관계를 정리하거나 건강한 거리감을 회복합니다.",
+          career: "억압적인 업무 환경이나 과도한 스트레스에서 벗어날 돌파구가 열립니다. 본연의 주도권을 되찾는 시기입니다.",
+          money: "새어나가던 불필요한 지출이나 빚, 나쁜 소비 습관을 끊어내고 재정적 자립을 회복하기 시작합니다.",
+          general: "어두운 터널의 끝에서 한 줄기 빛을 발견하고 사슬을 풀어내는 해방의 에너지가 작동하고 있습니다.",
+          advice: "당신은 이미 자유로워질 준비가 되었습니다. 낡은 집착을 과감히 털어내고 가벼운 마음으로 걸어 나오세요."
+        }
+      },
+      {
+        id: 16, arcana: "major", roman: "XVI", nameEn: "The Tower", nameKo: "탑", symbol: "⚡",
+        upright: {
+          keywords: ["갑작스러운 변화", "각성", "기존 틀의 붕괴", "진실의 드러남"],
+          core: "불안정한 토대 위에 세워졌던 거짓이나 고정관념이 번개를 맞고 무너지며, 충격 속에서 진실을 마주하는 각성의 순간입니다.",
+          love: "숨겨왔던 갈등이나 진실이 한꺼번에 터져 나올 수 있습니다. 아픈 과정이지만 거짓 없는 새로운 시작을 위한 통과의례입니다.",
+          career: "예기치 못한 조직 개편, 계획 수정, 갑작스러운 변수로 당황할 수 있습니다. 무너진 자리에 더 단단한 기반을 다시 세우세요.",
+          money: "예상치 못한 목돈 지출이나 시장 급변에 대비해 리스크를 최소화하고 안전 자산을 확보해야 합니다.",
+          general: "갑작스러운 변화에 놀랄 수 있지만, 낡은 탑이 무너져야만 하늘을 볼 수 있습니다. 위기를 새로운 재건의 기회로 삼으세요.",
+          advice: "무너지는 것을 억지로 붙잡지 마세요. 비 온 뒤에 땅이 굳듯, 이 충격은 당신을 더 진실하고 단단한 곳으로 이끕니다."
+        },
+        reversed: {
+          keywords: ["충격 완화", "변화 지연", "내면의 압력", "두려움 회피"],
+          core: "피할 수 없는 변화를 애써 외면하며 위기를 늦추고 있거나, 다행히 큰 파국을 피해 작은 흔들림으로 지나가는 상태입니다.",
+          love: "갈등을 덮어두고 외면하면 내면의 불만이 계속 쌓입니다. 큰 폭발이 오기 전에 미리 솔직하게 대화하는 것이 현명합니다.",
+          career: "위기 징후를 미리 감지하고 대비한다면 큰 피해를 막을 수 있습니다. 낡은 방식을 스스로 먼저 개혁하세요.",
+          money: "큰 손실은 피할 수 있으나 재정적 압박감이 지속될 수 있으니 지출 구조를 선제적으로 구조조정해야 합니다.",
+          general: "폭풍전야의 긴장감이 감돌고 있습니다. 외부의 충격이 오기 전에 스스로 불필요한 짐을 먼저 내려놓으세요.",
+          advice: "미리 창문을 닫으면 태풍의 피해를 줄일 수 있습니다. 변화의 신호를 외면하지 말고 선제적으로 대처하세요."
+        }
+      },
+      {
+        id: 17, arcana: "major", roman: "XVII", nameEn: "The Star", nameKo: "별", symbol: "🌟",
+        upright: {
+          keywords: ["희망과 치유", "영감", "맑은 믿음", "미래의 비전"],
+          core: "어두운 폭풍우가 지나간 밤하늘에 빛나는 별빛처럼, 지친 마음에 깊은 치유와 밝은 희망의 영감이 찾아오는 시기입니다.",
+          love: "순수하고 맑은 호감이 싹트며, 서로에게 위로와 영감을 주는 이상적인 관계로 나아갑니다. 진심은 반드시 통합니다.",
+          career: "창의적인 아이디어가 샘솟고 미래에 대한 긍정적인 비전이 열립니다. 예술, 기획, 대외 활동에서 빛나는 평판을 얻습니다.",
+          money: "당장 큰 횡재수보다는 앞으로 재정 상황이 꾸준히 호전될 것이라는 희망적인 신호와 새로운 기회가 보입니다.",
+          general: "당신의 앞길을 비추는 별빛이 선명하게 떠올랐습니다. 스스로의 가능성을 믿고 꿈꾸는 방향을 향해 나아가세요.",
+          advice: "어둠은 이미 지나갔습니다. 고개를 들어 하늘의 별을 바라보며 당신의 순수한 꿈과 영감을 믿으세요."
+        },
+        reversed: {
+          keywords: ["기대감 저하", "방향 상실", "자기 회의", "치유 지연"],
+          core: "눈앞의 현실에 지쳐 희망을 잃어버리거나, 지나치게 높은 이상과 현실의 괴리 때문에 실망감을 느끼는 상태입니다.",
+          love: "상대에 대한 과도한 기대가 실망으로 돌아올 수 있습니다. 환상을 걷어내고 있는 그대로의 모습을 바라보세요.",
+          career: "목표가 흐려지고 의욕이 떨어져 방향을 잡기 어려울 수 있습니다. 거창한 꿈보다 오늘 할 수 있는 작은 성취에 집중하세요.",
+          money: "낙관적인 기대만으로 무리한 지출을 하지 않도록 주의하고, 현실적인 재무 목표를 다시 세워야 합니다.",
+          general: "별빛이 구름에 잠시 가려졌을 뿐 사라진 것이 아닙니다. 지친 마음을 다독이며 작은 희망의 불씨부터 되살리세요.",
+          advice: "너무 먼 곳의 별만 보다가 발밑을 놓치지 마세요. 오늘 하루 나를 기쁘게 하는 작은 일부터 시작해 보세요."
+        }
+      },
+      {
+        id: 18, arcana: "major", roman: "XVIII", nameEn: "The Moon", nameKo: "달", symbol: "🌕",
+        upright: {
+          keywords: ["섬세한 직관", "불확실성", "무의식의 흐름", "감수성"],
+          core: "달빛 아래 사물의 윤곽이 모호해지듯, 아직 모든 진실이 드러나지 않아 막연한 불안과 깊은 감수성이 교차하는 시기입니다.",
+          love: "상대의 속마음을 알기 어려워 혼자 상상의 나래를 펼치기 쉽습니다. 추측하기보다 차분히 시간이 흐르기를 기다리세요.",
+          career: "상황이 불투명해 중요한 결정을 내리기에는 이릅니다. 다만 예술·창작·심리 분야에서는 뛰어난 직관력이 발휘됩니다.",
+          money: "불확실한 정보나 소문에 흔들려 투자하면 위험합니다. 안개가 걷힐 때까지 보수적으로 자산을 지키세요.",
+          general: "보이지 않는 그림자에 지레 겁먹을 필요는 없습니다. 예민해진 감각을 예술적 영감이나 내면 탐구로 승화시켜 보세요.",
+          advice: "밤길에는 서두르지 않는 법입니다. 모든 것이 명확해질 때까지 성급한 결론을 내리지 말고 직관을 살피세요."
+        },
+        reversed: {
+          keywords: ["안개 걷힘", "진실 파악", "불안 해소", "착각에서 벗어남"],
+          core: "오랫동안 마음을 어지럽히던 막연한 불안과 오해의 안개가 서서히 걷히며, 현실의 명확한 모습이 드러나는 전환입니다.",
+          love: "상대에 대한 오해가 풀리거나, 막연한 환상에서 벗어나 관계를 현실적이고 객관적으로 바라보게 됩니다.",
+          career: "불투명했던 업무 방향이나 숨겨진 변수가 명확해지면서 비로소 현실적인 대책을 세울 수 있게 됩니다.",
+          money: "혼란스러웠던 재정 흐름이 정리되고, 잘못된 판단이나 손실 요인을 정확히 파악해 바로잡을 수 있습니다.",
+          general: "두려움의 실체를 마주하고 나면 생각보다 별것 아니었음을 깨닫게 됩니다. 이제 마음이 한결 가벼워집니다.",
+          advice: "어둠이 물러가고 새벽이 밝아오고 있습니다. 불필요한 걱정을 털어내고 눈앞의 현실에 집중하세요."
+        }
+      },
+      {
+        id: 19, arcana: "major", roman: "XIX", nameEn: "The Sun", nameKo: "태양", symbol: "☀️",
+        upright: {
+          keywords: ["눈부신 성공", "활력과 기쁨", "명확함", "긍정 에너지"],
+          core: "타로 덱에서 가장 밝고 축복받은 카드로, 모든 어둠이 사라지고 눈부신 성취와 순수한 기쁨이 가득한 최고의 시기입니다.",
+          love: "숨김없이 투명하고 따뜻한 사랑이 꽃핍니다. 주변의 축복 속에 연애가 순조롭게 발전하며 행복감이 충만합니다.",
+          career: "노력해 온 일이 크게 인정받고 성공적인 결실을 거둡니다. 합격, 승진, 계약 성사 등 기분 좋은 소식이 찾아옵니다.",
+          money: "재물운이 활짝 열려 풍요롭고 여유로운 흐름이 이어집니다. 정당한 성과에 따른 풍성한 보상이 따릅니다.",
+          general: "당신이 주인공이 되어 마음껏 빛을 발하는 날입니다. 어린아이처럼 순수한 열정으로 기쁨을 만끽하세요.",
+          advice: "주저할 이유가 전혀 없습니다. 태양처럼 당당하고 밝은 에너지로 세상을 향해 나아가세요."
+        },
+        reversed: {
+          keywords: ["성취 지연", "과잉 낙관", "일시적 피로", "자만 경계"],
+          core: "긍정적인 본질은 변함없으나 구름이 잠시 해를 가린 듯 결과가 조금 늦어지거나, 과도한 자신감으로 디테일을 놓치는 상태입니다.",
+          love: "즐거운 관계 속에서도 상대의 작은 서운함을 놓치고 있지는 않은지 세심하게 살펴주면 금세 온기가 회복됩니다.",
+          career: "성과가 눈앞에 있지만 마무리 단계에서 방심하면 지연될 수 있습니다. 끝까지 겸손하고 꼼꼼하게 점검하세요.",
+          money: "낙관적인 기분에 들떠 예산을 초과하는 소비를 할 수 있으니 지출 관리에 약간의 신중함을 더하세요.",
+          general: "큰 문제는 없지만 에너지가 다소 분산되어 피로감을 느낄 수 있습니다. 충분한 휴식을 취하면 다시 밝게 빛납니다.",
+          advice: "구름 뒤에도 태양은 여전히 빛나고 있습니다. 조급함을 버리고 마무리까지 차분하게 챙기세요."
+        }
+      },
+      {
+        id: 20, arcana: "major", roman: "XX", nameEn: "Judgement", nameKo: "심판", symbol: "📯",
+        upright: {
+          keywords: ["각성과 부활", "결정적 소식", "과거의 보상", "새로운 소명"],
+          core: "나팔 소리에 잠에서 깨어나듯, 과거의 노력에 대한 명확한 결실을 받고 새로운 차원의 삶으로 도약하는 각성의 순간입니다.",
+          love: "오래 기다려온 연락이 닿거나, 관계의 중요한 결단을 내리며 한 단계 성숙한 인연으로 거듭납니다. 재회의 기운도 있습니다.",
+          career: "합격 통보, 스카우트 제안, 프로젝트의 성공적 평가 등 기다리던 반가운 소식이 도착합니다. 진정한 적성을 찾게 됩니다.",
+          money: "그동안 성실히 쌓아온 신용과 노력이 실질적인 금전적 보상과 회복으로 돌아오는 시기입니다.",
+          general: "망설임을 끝내고 본연의 자리로 당당히 일어설 때입니다. 과거의 경험을 자산 삼아 새로운 도약을 시작하세요.",
+          advice: "운명의 부름에 응답할 시간입니다. 과거의 후회는 털어내고 새롭게 주어진 기회를 당당히 받아들이세요."
+        },
+        reversed: {
+          keywords: ["결정 회피", "과거에 대한 미련", "자기 비판", "기회 놓침"],
+          core: "결단을 내려야 할 순간에 두려움 때문에 망설이거나, 이미 지나간 실수를 자책하며 앞으로 나아가지 못하는 상태입니다.",
+          love: "과거의 상처나 비교 때문에 현재의 인연에 온전히 마음을 열지 못하고 있습니다. 스스로를 먼저 용서하고 놓아주세요.",
+          career: "중요한 결정을 미루다 좋은 타이밍을 놓칠 수 있습니다. 완벽하지 않더라도 지금 내릴 수 있는 최선의 선택을 하세요.",
+          money: "과거의 손실에 얽매여 새로운 재정 기회를 외면하고 있을 수 있습니다. 냉정하게 현실을 직시하고 재정비하세요.",
+          general: "스스로를 너무 엄격하게 심판하느라 발걸음이 무거워져 있습니다. 지나간 일은 교훈으로 남기고 현재를 살아가세요.",
+          advice: "과거의 그림자에서 걸어 나오세요. 스스로에게 관대해질 때 비로소 새로운 문이 열립니다."
+        }
+      },
+      {
+        id: 21, arcana: "major", roman: "XXI", nameEn: "The World", nameKo: "세계", symbol: "🌍",
+        upright: {
+          keywords: ["완성과 통합", "최고의 성취", "조화로운 마무리", "새로운 차원"],
+          core: "0번 광대에서 시작된 긴 여정이 마침내 완벽한 조화와 성취로 완성되며, 더 넓은 세계로 나아가는 축복의 카드입니다.",
+          love: "서로가 완벽한 짝임을 확인하는 깊은 유대감과 행복한 결실을 맺습니다. 결혼이나 장기적인 약속에도 최상의 기운입니다.",
+          career: "오랜 목표의 달성, 프로젝트의 성공적 완수, 해외·글로벌 확장 등 커리어의 정점을 찍는 성취를 맛봅니다.",
+          money: "재정적 목표를 달성하고 안정과 풍요가 조화를 이룹니다. 그동안의 노력이 완벽한 결실로 돌아옵니다.",
+          general: "모든 퍼즐 조각이 제자리를 찾아 아름다운 그림을 완성했습니다. 성취의 기쁨을 충분히 누리고 다음 여정을 준비하세요.",
+          advice: "당신은 해냈습니다. 스스로의 여정을 마음껏 축하하고, 완성된 기반 위에서 더 넓은 세상을 향해 나아가세요."
+        },
+        reversed: {
+          keywords: ["미완성", "마무리 지연", "아쉬움", "마지막 한 걸음"],
+          core: "목표의 90% 이상을 이루었으나 마지막 10%의 마무리가 지연되거나, 스스로 기준이 높아 완전한 만족을 느끼지 못하는 상태입니다.",
+          love: "관계의 확신을 내리기까지 시간이 조금 더 필요합니다. 조급하게 결론짓기보다 서로의 마음을 다독이며 매듭을 지으세요.",
+          career: "프로젝트의 최종 완료가 조금 늦어질 수 있습니다. 끝날 때까지 방심하지 말고 마지막 디테일을 꼼꼼히 챙기세요.",
+          money: "목표 금액에 거의 도달했으나 예상치 못한 잔여 비용이 발생할 수 있으니 마지막 정산까지 철저히 관리하세요.",
+          general: "고지가 바로 눈앞에 있습니다. 조금 지치고 아쉽더라도 마지막 한 걸음만 더 내디디면 온전한 완성을 맞이합니다.",
+          advice: "아직 끝난 것이 아닙니다. 마지막 매듭을 단단히 묶을 때까지 조금만 더 집중력을 발휘해 보세요."
+        }
+      }
+    ];
+
+    const state = {
+      category: "love",
+      spreadCount: 1,
+      question: "",
+      shuffledDeck: [],
+      selectedCards: [],
+      flippedCount: 0
+    };
+
+    const CATEGORY_LABELS = {
+      love: "연애 · 관계운",
+      career: "직업 · 학업운",
+      money: "금전 · 재물운",
+      general: "오늘의 종합운"
+    };
+
+    const SLOT_TITLES = {
+      1: ["현재의 핵심 조언"],
+      3: ["과거 · 원인", "현재 · 상황", "미래 · 전망"]
+    };
+
+    const stepSetup = document.getElementById("step-setup");
+    const stepDraw = document.getElementById("step-draw");
+    const bottomDock = document.getElementById("bottom-dock");
+    const deckArea = document.getElementById("deck-area");
+    const slotsArea = document.getElementById("slots-area");
+    const readingOutput = document.getElementById("reading-output");
+    const drawInstruction = document.getElementById("draw-instruction");
+    const drawSubtext = document.getElementById("draw-subtext");
+    const pickBadge = document.getElementById("pick-badge");
+    const headerDesc = document.getElementById("header-desc");
+    const toastEl = document.getElementById("toast");
+
+    // 모바일 진동 피드백 유틸리티
+    function haptic(ms = 18) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+    }
+
+    function setStepIndicator(stepNum) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`dot-${n}`).classList.toggle("active", n === stepNum);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+
+    function setupOptionGroup(containerId, stateKey, parseAsInt = false) {
+      const container = document.getElementById(containerId);
+      container.addEventListener("click", (e) => {
+        const btn = e.target.closest(".option-btn");
+        if (!btn) return;
+        haptic(12);
+        container.querySelectorAll(".option-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state[stateKey] = parseAsInt ? parseInt(btn.dataset.value, 10) : btn.dataset.value;
+      });
+    }
+
+    setupOptionGroup("category-options", "category", false);
+    setupOptionGroup("spread-options", "spreadCount", true);
+
+    function prepareDeck() {
+      const cloned = TAROT_DECK.map(card => ({
+        ...card,
+        isReversed: Math.random() < 0.5
+      }));
+      for (let i = cloned.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+      }
+      return cloned;
+    }
+
+    // 1단계 -> 2단계 (덱 선택)
+    document.getElementById("btn-start-shuffle").addEventListener("click", () => {
+      haptic(25);
+      state.question = document.getElementById("user-question").value.trim();
+      state.shuffledDeck = prepareDeck();
+      state.selectedCards = [];
+      state.flippedCount = 0;
+
+      stepSetup.classList.add("hidden");
+      bottomDock.classList.add("hidden");
+      stepDraw.classList.remove("hidden");
+      slotsArea.classList.add("hidden");
+      readingOutput.classList.add("hidden");
+      deckArea.classList.remove("hidden");
+      pickBadge.classList.remove("hidden");
+
+      setStepIndicator(2);
+      headerDesc.textContent = "직관이 이끄는 카드를 터치하여 골라주세요.";
+      updateDrawHeader();
+      renderDeck();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function updateDrawHeader() {
+      const remain = state.spreadCount - state.selectedCards.length;
+      pickBadge.textContent = `선택 현황: ${state.selectedCards.length} / ${state.spreadCount}`;
+
+      if (remain > 0) {
+        drawInstruction.textContent = `마음이 끌리는 카드 ${remain}장을 터치하세요`;
+        drawSubtext.textContent = "깊게 숨을 들이마시고 가장 먼저 눈길이 가는 카드를 누르세요.";
+      } else {
+        drawInstruction.textContent = "선택한 카드를 터치해 뒤집어 보세요";
+        drawSubtext.textContent = "모든 카드를 뒤집으면 심층 리딩이 나타납니다.";
+      }
+    }
+
+    function renderDeck() {
+      deckArea.innerHTML = "";
+      state.shuffledDeck.forEach((card, index) => {
+        const cardEl = document.createElement("div");
+        cardEl.className = "deck-card";
+        cardEl.addEventListener("click", () => handleCardPick(index, cardEl));
+        deckArea.appendChild(cardEl);
+      });
+    }
+
+    function handleCardPick(index, cardEl) {
+      if (state.selectedCards.length >= state.spreadCount) return;
+      haptic(20);
+      cardEl.classList.add("picked");
+      state.selectedCards.push(state.shuffledDeck[index]);
+      updateDrawHeader();
+
+      if (state.selectedCards.length === state.spreadCount) {
+        setTimeout(() => {
+          deckArea.classList.add("hidden");
+          pickBadge.classList.add("hidden");
+          renderSlots();
+        }, 400);
+      }
+    }
+
+    // 3단계: 3D 플립 슬롯 렌더링
+    function renderSlots() {
+      slotsArea.innerHTML = "";
+      slotsArea.className = `spread-slots count-${state.spreadCount}`;
+      const titles = SLOT_TITLES[state.spreadCount];
+
+      state.selectedCards.forEach((card, idx) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "slot-wrapper";
+
+        const dirClass = card.isReversed ? "is-reversed" : "";
+        const badgeClass = card.isReversed ? "badge-reversed" : "badge-upright";
+        const badgeText = card.isReversed ? "역방향" : "정방향";
+
+        wrapper.innerHTML = `
+          <div class="slot-label">${titles[idx]}</div>
+          <div class="flip-card" data-flipped="false">
+            <div class="flip-inner">
+              <div class="flip-back">
+                <div class="flip-back-inner">
+                  <span>✦</span>
+                  <small>TOUCH</small>
+                </div>
+              </div>
+              <div class="flip-front ${dirClass}">
+                <div>
+                  <div class="card-roman">${card.roman}</div>
+                  <div class="card-title-en">${card.nameEn}</div>
+                </div>
+                <div class="card-art-box">
+                  <div class="card-emoji">${card.symbol}</div>
+                </div>
+                <div>
+                  <div class="card-title-ko">${card.nameKo}</div>
+                  <span class="orientation-badge ${badgeClass}">${badgeText}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const flipCard = wrapper.querySelector(".flip-card");
+        flipCard.addEventListener("click", () => {
+          if (flipCard.dataset.flipped === "true") return;
+          haptic(30);
+          flipCard.dataset.flipped = "true";
+          flipCard.classList.add("flipped");
+          state.flippedCount++;
+
+          if (state.flippedCount === state.spreadCount) {
+            setTimeout(renderReading, 650);
+          }
+        });
+
+        slotsArea.appendChild(wrapper);
+      });
+    }
+
+    // 4단계: 모바일 심층 리딩 렌더링
+    function renderReading() {
+      setStepIndicator(3);
+      headerDesc.textContent = "타로 마스터가 전하는 오늘의 메시지입니다.";
+      drawInstruction.textContent = "심층 타로 리딩 결과";
+      drawSubtext.textContent = "카드가 비추는 상징과 조언을 천천히 읽어보세요.";
+
+      const categoryName = CATEGORY_LABELS[state.category];
+      const questionDisplay = state.question
+        ? `"${escapeHtml(state.question)}"`
+        : `"${categoryName}에 대한 현재 흐름과 조언이 궁금합니다."`;
+
+      const titles = SLOT_TITLES[state.spreadCount];
+      let cardsHtml = "";
+
+      state.selectedCards.forEach((card, idx) => {
+        const aspect = card.isReversed ? card.reversed : card.upright;
+        const dirText = card.isReversed ? "역방향" : "정방향";
+        const badgeClass = card.isReversed ? "badge-reversed" : "badge-upright";
+        const categoryInterpretation = aspect[state.category];
+        const keywordsHtml = aspect.keywords.map(k => `<span class="keyword-tag">#${k}</span>`).join("");
+
+        cardsHtml += `
+          <div class="card-reading-item">
+            <div class="card-reading-header">
+              <h3>[${titles[idx]}] ${card.roman}. ${card.nameKo}</h3>
+              <span class="orientation-badge ${badgeClass}">${dirText}</span>
+            </div>
+            <div class="keyword-tags">${keywordsHtml}</div>
+            <div class="reading-body">
+              <p><strong>카드 본질:</strong> ${aspect.core}</p>
+              <p><strong>${categoryName} 풀이:</strong> ${categoryInterpretation}</p>
+            </div>
+            <div class="reading-advice">
+              💡 <strong>실천 조언:</strong> ${aspect.advice}
+            </div>
+          </div>
+        `;
+      });
+
+      const synthesisText = buildMasterSynthesis();
+
+      readingOutput.innerHTML = `
+        <div class="question-recap">
+          <span>${categoryName} · ${state.spreadCount === 1 ? "원카드 리딩" : "쓰리카드 스프레드"}</span>
+          <p>${questionDisplay}</p>
+        </div>
+        ${cardsHtml}
+        <div class="master-synthesis">
+          <h3>🔮 타로 마스터의 종합 총평</h3>
+          ${synthesisText}
+        </div>
+        <div class="action-group">
+          <button type="button" id="btn-share-result" class="kakao-share-btn">💬 카톡으로 리딩 결과 공유하기</button>
+          <div class="sub-action-row">
+            <button type="button" id="btn-share-invite" class="link-share-btn">🔗 친구 초대 링크</button>
+            <button type="button" id="btn-reset" class="secondary-btn">다시 점치기 ↺</button>
+          </div>
+        </div>
+      `;
+
+      readingOutput.classList.remove("hidden");
+      setTimeout(() => {
+        readingOutput.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+
+      document.getElementById("btn-share-result").addEventListener("click", shareReadingResult);
+      document.getElementById("btn-share-invite").addEventListener("click", shareInviteLink);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        haptic(15);
+        setStepIndicator(1);
+        headerDesc.textContent = "마음을 가라앉히고 지금 가장 궁금한 고민을 선택하세요.";
+        stepDraw.classList.add("hidden");
+        stepSetup.classList.remove("hidden");
+        bottomDock.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function buildShareSummaryText() {
+      const categoryName = CATEGORY_LABELS[state.category];
+      const titles = SLOT_TITLES[state.spreadCount];
+      const currentUrl = window.location.href.startsWith("http") ? window.location.href : "";
+
+      let text = `🔮 [아르카나 심층 타로 리딩]
+📌 분야: ${categoryName}
+`;
+      if (state.question) text += `💭 고민: "${state.question}"
+`;
+      text += `
+`;
+
+      state.selectedCards.forEach((card, idx) => {
+        const aspect = card.isReversed ? card.reversed : card.upright;
+        const dirText = card.isReversed ? "역방향" : "정방향";
+        const slotPrefix = state.spreadCount === 1 ? "뽑힌 카드" : titles[idx].split(" ")[0];
+        text += `🃏 ${slotPrefix}: ${card.symbol} ${card.nameKo} (${dirText})
+`;
+        text += `   └ 핵심: ${aspect.keywords.slice(0, 3).join(", ")}
+`;
+        text += `   └ 조언: ${aspect.advice}
+
+`;
+      });
+
+      if (currentUrl) text += `✨ 나도 타로 보러 가기:
+${currentUrl}`;
+      return text;
+    }
+
+    async function shareReadingResult() {
+      haptic(15);
+      const shareText = buildShareSummaryText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "아르카나 심층 타로 리딩", text: shareText });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      copyToClipboard(shareText, "✨ 리딩 결과가 복사되었습니다! 카톡방에 붙여넣어 보세요.");
+    }
+
+    async function shareInviteLink() {
+      haptic(15);
+      const currentUrl = window.location.href;
+      if (!currentUrl.startsWith("http")) {
+        showToast("💡 GitHub Pages나 웹에 올리면 친구 초대 링크가 활성화됩니다!");
+        return;
+      }
+      const inviteText = `🔮 마음을 비추는 유니버설 웨이트 타로 리딩
+지금 당신에게 필요한 조언을 카드로 확인해 보세요!
+👉 ${currentUrl}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "아르카나 심층 타로 리딩", text: inviteText, url: currentUrl });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      copyToClipboard(inviteText, "🔗 초대 링크가 복사되었습니다! 카톡에 붙여넣어 보내보세요.");
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.focus();
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("복사에 실패했습니다.");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function buildMasterSynthesis() {
+      const cards = state.selectedCards;
+      const reversedCount = cards.filter(c => c.isReversed).length;
+
+      if (cards.length === 1) {
+        const c = cards[0];
+        const aspect = c.isReversed ? c.reversed : c.upright;
+        const tone = c.isReversed
+          ? `지금은 외부로 무리하게 에너지를 쏟기보다, <strong>'${c.nameKo}(역방향)'</strong> 카드가 비추는 내면의 걸림돌을 먼저 점검할 때입니다.`
+          : `현재 상황의 중심에는 <strong>'${c.nameKo}(정방향)'</strong> 카드의 순수하고 힘찬 에너지가 자리하고 있습니다.`;
+
+        return `
+          <p>${tone} 핵심 키워드인 <strong>[${aspect.keywords.join(", ")}]</strong>을 마음에 새겨보세요.</p>
+          <p>타로는 정해진 운명을 통보하는 도구가 아니라, 더 나은 선택을 돕는 거울입니다. 오늘 카드가 건넨 따뜻한 메시지를 나침반 삼아 한 걸음씩 나아가신다면 분명 원하는 방향에 닿으실 것입니다.</p>
+        `;
+      }
+
+      const [past, present, future] = cards;
+      const futureAspect = future.isReversed ? future.reversed : future.upright;
+
+      let flowSummary = `지나온 시간 속 <strong>'${past.nameKo}(${past.isReversed ? "역" : "정"})'</strong>의 경험이 밑거름이 되어, 현재 <strong>'${present.nameKo}(${present.isReversed ? "역" : "정"})'</strong>의 국면을 마주하고 계십니다. `;
+      flowSummary += `이 흐름이 이어져 다가올 미래에는 <strong>'${future.nameKo}(${future.isReversed ? "역" : "정"})'</strong>의 에너지가 펼쳐질 전망입니다.`;
+
+      let balanceNote = "";
+      if (reversedCount >= 2) {
+        balanceNote = `전체적으로 역방향 카드가 다수 등장한 것은 상황이 나쁘다는 뜻이 아니라, <strong>지금 잠시 속도를 늦추고 내면의 기준과 현실적인 계획을 재정비해야 할 중요한 전환점</strong>임을 알려주는 다정한 신호입니다.`;
+      } else {
+        balanceNote = `카드의 전체적인 흐름이 긍정적인 추진력을 품고 있습니다. 미래 카드의 핵심인 <strong>[${futureAspect.keywords.slice(0, 2).join(", ")}]</strong>의 기운을 믿고 주체적으로 행동해 보세요.`;
+      }
+
+      return `<p>${flowSummary}</p><p>${balanceNote}</p>`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
