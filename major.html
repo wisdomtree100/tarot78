@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="🔮 아르카나 심층 타로 리딩" />
   <meta property="og:description" content="유니버설 웨이트 타로 마스터가 전하는 따뜻한 위로와 오늘의 운세 조언을 확인해 보세요." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?auto=format&fit=crop&w=800&q=80" />
+  <meta property="og:image" content="https://wisdomtree100.github.io/tarot78/cards/og-major.jpg" />
 
   <style>
     :root {
@@ -1276,7 +1276,7 @@
     // 메이저 22장 원본 이미지 주소 자동 연결 (ar00.jpg ~ ar21.jpg)
     TAROT_DECK.forEach((card, idx) => {
       const num = String(idx).padStart(2, "0");
-      card.img = `https://sacred-texts.com/tarot/pkt/img/ar${num}.jpg`;
+      card.img = `./cards/ar${num}.jpg`;
     });
 
     const state = {
