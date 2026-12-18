@@ -15,7 +15,25 @@
   <meta property="og:image" content="https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?auto=format&fit=crop&w=800&q=80" />
 
   <style>
-    :root {
+   .tarot-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1.72;
+  background: #141627;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+}
+.tarot-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.is-reversed .tarot-img-wrap img {
+  transform: rotate(180deg);
+} :root {
       --bg-deep: #090a12;
       --bg-card: #141627;
       --bg-panel: rgba(22, 25, 45, 0.92);
@@ -816,6 +834,10 @@
   <div id="toast" class="toast"></div>
 
   <script>
+MAJOR_CARDS.forEach((card, idx) => {
+  const num = String(idx).padStart(2, "0"); // 00 ~ 21
+  card.img = `https://sacred-texts.com/tarot/pkt/img/ar${num}.jpg`;
+});
     const TAROT_DECK = [
       {
         id: 0, arcana: "major", roman: "0", nameEn: "The Fool", nameKo: "광대", symbol: "🃏",
